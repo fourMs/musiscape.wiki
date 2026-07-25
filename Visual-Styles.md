@@ -74,3 +74,10 @@ cannot claim.
 read as color families either way.
 
 ![poster](img/poster.png)
+
+## Sonic thumbnails
+
+`musiscape sonic <folder>` — the audible counterpart: a ~12 s montage per
+track (most representative passage, climax, most contrasting energetic
+section, chronological, crossfaded) plus a medley file per album. Browse a
+collection by ear as fast as by eye.
