@@ -1,5 +1,3 @@
-# Visual styles
-
 Every track becomes one card: a main representation, a title bar (track,
 album, duration, key · bpm), and a waveform strip. Sixteen styles via
 `musiscape thumbnails <folder> --style <name>`. Examples here are rendered

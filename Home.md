@@ -1,5 +1,3 @@
-# musiscape
-
 A toolbox for analysing music collections: folders of audio in,
 collection-level answers out. Existing tools answer *"what is this track?"*
 — musiscape answers "what is this collection?"

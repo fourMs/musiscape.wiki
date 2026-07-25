@@ -1,5 +1,3 @@
-# Case study: a harp catalogue
-
 musiscape was developed on a real corpus: the five-album, 57-track
 catalogue (2009–2023) of a solo harpist whose work spans melodic pedal-harp
 music, world-music colors, acoustic drone/meditation music, and

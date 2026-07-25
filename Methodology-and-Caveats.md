@@ -1,5 +1,3 @@
-# Methodology and caveats
-
 musiscape's core commitment: every number carries a musical name, and
 every method states where it stops working. This page collects the honesty
 notes in one place.
