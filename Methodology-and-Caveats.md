@@ -1,6 +1,6 @@
 # Methodology and caveats
 
-musiscape's core commitment: **every number carries a musical name**, and
+musiscape's core commitment: every number carries a musical name, and
 every method states where it stops working. This page collects the honesty
 notes in one place.
 
@@ -8,24 +8,24 @@ notes in one place.
 
 The descriptor set (note density, brightness, inharmonic texture, dynamics,
 pitch-class statistics, pulse clarity, Schaeffer proxies) is a deliberate
-trade against embedding models: **weaker raw similarity, but every axis can
-be argued about.** If a category or a landscape position surprises you, you
+trade against embedding models: weaker raw similarity, but every axis can
+be argued about. If a category or a landscape position surprises you, you
 can trace it to specific, auditable measurements.
 
 ## Key estimation
 
 Krumhansl–Schmuckler correlation on harmonic chroma. Reliable for tonal
-material; **indicative only for drones** (a single sustained pitch class
+material; indicative only for drones (a single sustained pitch class
 correlates with several key profiles at once).
 
 ## Tempo and pulse — two numbers, kept apart
 
-- **`pulse_R`** (circular pulse clarity): onsets folded at the dominant
+- `pulse_R` (circular pulse clarity): onsets folded at the dominant
   period, strength-weighted resultant length. 0 = free rubato, 1 =
   metronomic. The period is chosen among the envelope-ACF peak and its
   metrical octaves by maximising R — because folding at an octave-off
   period cancels the resultant.
-- **`tempo_bpm`** (displayed on cards): librosa's perceptually-weighted
+- `tempo_bpm` (displayed on cards): librosa's perceptually-weighted
   estimate, targeting the *felt* beat. The distinction matters: phase
   concentration genuinely peaks at the tatum (a strummed ballad measured
   185 where the felt beat is ~92), so the lock metric and the display
@@ -41,10 +41,10 @@ modulation; the seven TARSOM criteria are signal proxies (see the
 [docs table](https://fourms.github.io/musiscape/guide/schaeffer/)).
 Three honest limits:
 
-1. **Schaeffer's categories are acts of reduced listening**; a flatness
+1. Schaeffer's categories are acts of reduced listening; a flatness
    threshold is not. The cards are machine-made drafts for the ear, in the
    spirit (not the practice) of Thoresen's aural sonology.
-2. Thresholds are **calibrated on tonal instrumental corpora**; electro-
+2. Thresholds are calibrated on tonal instrumental corpora; electro-
    acoustic material will stress them.
 3. The TARTYP grid is the simplified 3×3 of balanced objects; redundant
    and eccentric classes (homogeneous drones, pedals, large objects) are a

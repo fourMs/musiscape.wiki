@@ -18,8 +18,8 @@ from a synthetic demo collection (arpeggios, drones, strummed chords).
 
 ## Color codes
 
-**`barcode`** — harmony as color: hue = position on the circle of fifths,
-saturation = tonal focus, brightness = loudness. **`wave`** —
+`barcode` — harmony as color: hue = position on the circle of fifths,
+saturation = tonal focus, brightness = loudness. `wave` —
 Freesound-style: the amplitude envelope colored by spectral centroid.
 
 ![barcode](img/style_barcode.png)
@@ -27,8 +27,8 @@ Freesound-style: the amplitude envelope colored by spectral centroid.
 
 ## Structure
 
-**`ssm`** — self-similarity matrix (form as texture). **`keyscape`** —
-Sapp-style multi-scale key triangle. **`arcs`** — Shape-of-Song repetition
+`ssm` — self-similarity matrix (form as texture). `keyscape` —
+Sapp-style multi-scale key triangle. `arcs` — Shape-of-Song repetition
 arcs mined from the self-similarity structure.
 
 ![keyscape](img/style_keyscape.png)
@@ -36,25 +36,25 @@ arcs mined from the self-similarity structure.
 
 ## Circular forms
 
-**`vinyl`** — tonality disc (one revolution; harmony as hue, loudness as
-radius) over a Freesound waveform strip. **`spiral`** — Shepard-helix pitch
+`vinyl` — tonality disc (one revolution; harmony as hue, loudness as
+radius) over a Freesound waveform strip. `spiral` — Shepard-helix pitch
 map (angle = pitch class, radius = octave; the only view showing register).
-**`tonnetz`** — the harmony's path on the circle-of-fifths plane.
+`tonnetz` — the harmony's path on the circle-of-fifths plane.
 
 ![vinyl](img/style_vinyl.png)
 ![spiral](img/style_spiral.png)
 
 ## Rhythm
 
-**`rhythm`** — Poincaré portrait of successive inter-onset intervals, with
+`rhythm` — Poincaré portrait of successive inter-onset intervals, with
 a beat-wheel inset (onset phases + pulse-clarity resultant arrow).
 
 ![rhythm](img/style_rhythm.png)
 
 ## Schaefferian pair
 
-**`schaeffer`** — TARTYP object timeline (mass lanes × facture marks +
-duration-share grid). **`tarsom`** — the seven morphological criteria as a
+`schaeffer` — TARTYP object timeline (mass lanes × facture marks +
+duration-share grid). `tarsom` — the seven morphological criteria as a
 centre–periphery rose (centre = tonic/dark/smooth/… poles). See [[Methodology and Caveats]] for what these can and
 cannot claim.
 

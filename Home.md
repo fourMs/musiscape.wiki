@@ -1,8 +1,8 @@
 # musiscape
 
-A toolbox for analysing **music collections**: folders of audio in,
+A toolbox for analysing music collections: folders of audio in,
 collection-level answers out. Existing tools answer *"what is this track?"*
-— musiscape answers **"what is this collection?"**
+— musiscape answers "what is this collection?"
 
 - 📦 [PyPI](https://pypi.org/project/musiscape/) — `pip install musiscape`
 - 📖 [Documentation](https://fourms.github.io/musiscape/)
@@ -10,13 +10,13 @@ collection-level answers out. Existing tools answer *"what is this track?"*
 
 ## Wiki contents
 
-- **[[Visual Styles]]** — the sixteen thumbnail card styles and two poster
+- [[Visual Styles]] — the sixteen thumbnail card styles and two poster
   modes, with examples
-- **[[Methodology and Caveats]]** — what the numbers mean, and where they
+- [[Methodology and Caveats]] — what the numbers mean, and where they
   stop meaning it
-- **[[Case Study: A Harp Catalogue]]** — the five-album, 57-track corpus
+- [[Case Study: A Harp Catalogue]] — the five-album, 57-track corpus
   the toolbox was developed on
-- **[[Development]]** — architecture, testing, release process, roadmap
+- [[Development]] — architecture, testing, release process, roadmap
 
 ## The one-command version
 
