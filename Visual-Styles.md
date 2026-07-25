@@ -1,0 +1,70 @@
+# Visual styles
+
+Every track becomes one card: a main representation, a title bar (track,
+album, duration, key · bpm), and a waveform strip. Sixteen styles via
+`musiscape thumbnails <folder> --style <name>`. Examples here are rendered
+from a synthetic demo collection (arpeggios, drones, strummed chords).
+
+## Spectrogram family
+
+| Style | Shows |
+|---|---|
+| `mel` (default) | timbre & texture |
+| `chroma` | harmony over time (12 pitch classes) |
+| `tempo` | rhythmic periodicity (diffuse = rubato) |
+| `combo` | all three stacked |
+
+![combo](img/style_combo.png)
+
+## Color codes
+
+**`barcode`** — harmony as color: hue = position on the circle of fifths,
+saturation = tonal focus, brightness = loudness. **`wave`** —
+Freesound-style: the amplitude envelope colored by spectral centroid.
+
+![barcode](img/style_barcode.png)
+![wave](img/style_wave.png)
+
+## Structure
+
+**`ssm`** — self-similarity matrix (form as texture). **`keyscape`** —
+Sapp-style multi-scale key triangle. **`arcs`** — Shape-of-Song repetition
+arcs mined from the self-similarity structure.
+
+![keyscape](img/style_keyscape.png)
+![arcs](img/style_arcs.png)
+
+## Circular forms
+
+**`vinyl`** — tonality disc (one revolution; harmony as hue, loudness as
+radius) over a Freesound waveform strip. **`spiral`** — Shepard-helix pitch
+map (angle = pitch class, radius = octave; the only view showing register).
+**`tonnetz`** — the harmony's path on the circle-of-fifths plane.
+
+![vinyl](img/style_vinyl.png)
+![spiral](img/style_spiral.png)
+
+## Rhythm
+
+**`rhythm`** — Poincaré portrait of successive inter-onset intervals, with
+a beat-wheel inset (onset phases + pulse-clarity resultant arrow).
+
+![rhythm](img/style_rhythm.png)
+
+## Schaefferian pair
+
+**`schaeffer`** — TARTYP object timeline (mass lanes × facture marks +
+duration-share grid). **`tarsom`** — the seven morphological criteria as
+anchored gauges. See [[Methodology and Caveats]] for what these can and
+cannot claim.
+
+![schaeffer](img/style_schaeffer.png)
+![tarsom](img/style_tarsom.png)
+
+## Posters
+
+`musiscape poster <folder>` stacks every track as a harmony barcode;
+`--style vinyl` lays the collection out as a grid of tonality discs. Albums
+read as color families either way.
+
+![poster](img/poster.png)
