@@ -54,8 +54,8 @@ a beat-wheel inset (onset phases + pulse-clarity resultant arrow).
 ## Schaefferian pair
 
 **`schaeffer`** — TARTYP object timeline (mass lanes × facture marks +
-duration-share grid). **`tarsom`** — the seven morphological criteria as
-anchored gauges. See [[Methodology and Caveats]] for what these can and
+duration-share grid). **`tarsom`** — the seven morphological criteria as a
+centre–periphery rose (centre = tonic/dark/smooth/… poles). See [[Methodology and Caveats]] for what these can and
 cannot claim.
 
 ![schaeffer](img/style_schaeffer.png)
