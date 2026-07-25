@@ -8,7 +8,7 @@ collection-level answers out. Existing tools answer *"what is this track?"*
 
 ## Wiki contents
 
-- [[Visual Styles]] — the sixteen thumbnail card styles and two poster
+- [[Visual Styles]] — the seventeen thumbnail card styles and two poster
   modes, with examples
 - [[Methodology and Caveats]] — what the numbers mean, and where they
   stop meaning it

@@ -1,5 +1,5 @@
 Every track becomes one card: a main representation, a title bar (track,
-album, duration, key · bpm), and a waveform strip. Sixteen styles via
+album, duration, key · bpm), and a waveform strip. Seventeen styles via
 `musiscape thumbnails <folder> --style <name>`. Examples here are rendered
 from a synthetic demo collection (arpeggios, drones, strummed chords).
 
@@ -48,6 +48,14 @@ map (angle = pitch class, radius = octave; the only view showing register).
 a beat-wheel inset (onset phases + pulse-clarity resultant arrow).
 
 ![rhythm](img/style_rhythm.png)
+
+## Stereo field
+
+`stereo` — a pan-by-frequency spectrogram (blue = left, red = right, ink
+strength = energy) with a goniometer inset, over a width-and-correlation
+timeline. For multichannel and ambisonic material use ambiscape.
+
+![stereo](img/style_stereo.png)
 
 ## Schaefferian pair
 
