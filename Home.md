@@ -34,3 +34,16 @@ musiscape poster     ~/Music/my-collection
 ```
 
 > Combine it with listening.
+
+## The other fourMs toolboxes
+
+Separate packages with separate release cycles, built to be used together and sharing
+several implementations, so the same measure computed in two of them agrees. musiscape depends on
+`ambiscape` for pulse clarity, fifths-circle statistics and TARTYP thresholds rather than
+re-implementing them.
+
+| Toolbox | What it is for | Docs |
+|---|---|---|
+| [Musical Gestures Toolbox](https://github.com/fourMs/MGT-python) (`musicalgestures`) | video and audio: motiongrams, videograms, motion analysis from ordinary video | [wiki](https://github.com/fourMs/MGT-python/wiki) |
+| [ambiscape](https://github.com/fourMs/ambiscape) | soundscapes: the sonic ambience of a place | [wiki](https://github.com/fourMs/ambiscape/wiki) |
+| [micromotion](https://github.com/fourMs/micromotion) | human micromotion: standstill, sway, quantity of motion | [wiki](https://github.com/fourMs/micromotion/wiki) |

@@ -7,7 +7,7 @@ src/musiscape/
   corpus.py       album stats, PCA landscape, similarity, tonal spread
   categorize.py   k-means + silhouette, self-describing signatures
   figures.py      fingerprints, landscape, affinity (CVD-safe palette)
-  thumbnails.py   16 card styles, contact sheets, posters
+  thumbnails.py   17 card styles, contact sheets, posters
   report.py       everything → per-collection README.md
   cli.py          probe|extract|fingerprint|landscape|categorize|report|
                   thumbnails|poster
