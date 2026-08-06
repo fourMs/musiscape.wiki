@@ -6,8 +6,8 @@ notes in one place.
 
 The descriptor set (note density, brightness, inharmonic texture, dynamics,
 pitch-class statistics, pulse clarity, Schaeffer proxies) is a deliberate
-trade against embedding models. I would rather have weaker raw similarity
-and axes that can be argued about. If a category or a landscape position
+trade against embedding models: weaker raw similarity, in exchange for
+axes that can be argued about. If a category or a landscape position
 surprises you, you can trace it to specific, auditable measurements.
 
 ## Key estimation

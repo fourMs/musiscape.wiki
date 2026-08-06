@@ -1,8 +1,8 @@
-musiscape was developed on a real corpus: the five-album, 57-track
-catalogue (2009–2023) of a solo harpist whose work spans melodic pedal-harp
-music, world-music colours, acoustic drone/meditation music, and
-reconstructions of ancient instruments (lyres, arched harps, monochords).
-A deliberately hard test: mostly rubato (beat trackers fail), mostly one
+A worked example on a real corpus: the five-album, 57-track catalogue
+(2009–2023) of a solo harpist whose work spans melodic pedal-harp music,
+world-music colours, acoustic drone/meditation music, and reconstructions
+of ancient instruments (lyres, arched harps, monochords). It is a
+deliberately hard test: mostly rubato (beat trackers fail), mostly one
 instrument family (embeddings under-discriminate), with the interesting
 variance in timbre, texture and typology.
 
@@ -31,9 +31,7 @@ variance in timbre, texture and typology.
 
 ## Method notes
 
-Extraction ran at 22.05 kHz mono over MP3 sources; findings were
-cross-checked against hand-rolled analyses (independent code paths) and
-against the CD booklets' instrumentation credits. Two real bugs were found
-*by* the corpus: the metrical-octave phase-cancellation trap in pulse
-clarity, and spurious onsets on featureless signals. Both are now fixed and
-regression-tested.
+Extraction ran at 22.05 kHz mono over MP3 sources. The findings were
+cross-checked against independently coded analyses and against the CD
+booklets' instrumentation credits, so every claim above has a second
+witness.

@@ -27,10 +27,13 @@ from a synthetic demo collection (arpeggios, drones, strummed chords).
 ## Structure
 
 - `ssm`—a self-similarity matrix, so that form reads as texture
+- `trajectory`—the piece as a smoothed path through its own timbre space
+  (a PCA of the MFCC frames), coloured from start to end
 - `keyscape`—a Sapp-style multi-scale key triangle
 - `arcs`—Shape-of-Song repetition arcs mined from the self-similarity
   structure
 
+![trajectory](img/style_trajectory.png)
 ![keyscape](img/style_keyscape.png)
 ![arcs](img/style_arcs.png)
 

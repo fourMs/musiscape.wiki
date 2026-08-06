@@ -8,9 +8,10 @@ src/musiscape/
   categorize.py   k-means + silhouette, self-describing signatures
   figures.py      fingerprints, landscape, affinity (CVD-safe palette)
   thumbnails.py   17 card styles, contact sheets, posters
+  sonic.py        ~12 s audio summaries per track, album medleys
   report.py       everything → per-collection README.md
   cli.py          probe|extract|fingerprint|landscape|categorize|report|
-                  thumbnails|poster
+                  thumbnails|poster|sonic
 ```
 
 Shared machinery lives in `ambiscape.music` (pulse clarity, fifths-circle
@@ -22,8 +23,8 @@ never re-implements those.
 `pytest tests/` runs end-to-end on a synthetic two-album collection (plucked
 vs. drone) whose ground truth is known: features must separate the albums,
 clustering must recover them, every card style must render, the report must
-build. Synthetic fixtures caught real bugs during development; keep them
-adversarial.
+build. The fixtures are deliberately adversarial, and any new feature
+should extend them before it extends the code.
 
 ## Release process
 
