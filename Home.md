@@ -47,3 +47,13 @@ re-implementing them.
 | [Musical Gestures Toolbox](https://github.com/fourMs/MGT-python) (`musicalgestures`) | video and audio: motiongrams, videograms, motion analysis from ordinary video | [wiki](https://github.com/fourMs/MGT-python/wiki) |
 | [ambiscape](https://github.com/fourMs/ambiscape) | soundscapes: the sonic ambience of a place | [wiki](https://github.com/fourMs/ambiscape/wiki) |
 | [micromotion](https://github.com/fourMs/micromotion) | human micromotion: standstill, sway, quantity of motion | [wiki](https://github.com/fourMs/micromotion/wiki) |
+
+
+## Citing musiscape
+
+The package is archived on Zenodo. Cite the CONCEPT DOI, which always resolves to the newest
+version: [10.5281/zenodo.21948999](https://doi.org/10.5281/zenodo.21948999).
+
+Where the exact behaviour matters, name the version you ran as well — version 0.5.0 is
+[10.5281/zenodo.21949000](https://doi.org/10.5281/zenodo.21949000). `CITATION.cff` in the
+repository carries the same information in machine-readable form.
