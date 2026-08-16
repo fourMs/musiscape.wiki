@@ -83,10 +83,13 @@ live take is exactly the case they were not calibrated on.
 
 **`pulse_R` folds a whole song at one global period.** A live band drifts,
 so the resultant collapses even when the beat is rock steady. On the
-reference concert, seven of eight songs read below the 0.1 threshold —
-while the beat tracker's inter-beat intervals varied by only 3.9–7.0%.
-The drift lowered the number, not the absence of a pulse. Cross-check with
-a beat tracker before concluding there is no tempo.
+reference concert, seven of eight songs read below the 0.1 threshold while
+every one of them had an audible beat. What the number reports there is the
+drift, not the absence of a pulse.
+
+`tempo_agreement` asks the answerable version of the question — does the
+windowed tempo estimate hold still — rather than "is there a beat", which
+is the one below that nothing here answers.
 
 **`chroma_entropy` is computed on a whole-song mean chroma.** A full band
 in a reverberant room flattens that average far more than the solo
