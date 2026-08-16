@@ -47,10 +47,14 @@ musiscape report  ~/video/concert/analysis/songs
 
 ## The other fourMs toolboxes
 
-Separate packages with separate release cycles, built to be used together and sharing
-several implementations, so the same measure computed in two of them agrees. Pulse clarity,
-fifths-circle statistics and the TARTYP thresholds live in `musiscape.music`; the circular
-statistics they build on come from `micromotion`, which owns them.
+Separate packages with separate release cycles. Each runs on its own: musiscape needs none of
+the others installed to do anything it documents.
+
+They are still meant to be combined, so any measure appearing in more than one of them has a
+single owner and a single implementation. Circular statistics belong to `micromotion`, and
+musiscape imports pulse clarity, fifths-circle centres and the Rayleigh test from there rather
+than keeping a copy. Moving a measure between toolboxes, or computing it in two of them, gives
+the same number, and each package tests that against the owning implementation.
 
 | Toolbox | What it is for | Docs |
 |---|---|---|
