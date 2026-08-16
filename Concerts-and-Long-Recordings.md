@@ -73,6 +73,43 @@ restarts loses a few seconds at each join, on the reference material 25 s and
 drifts behind wall time by however long the changeovers took, and the
 manifest's `parts` carry the true offsets into each source file.
 
+## The timeline
+
+`segment` labels every second and draws it as one ribbon, so a whole evening
+fits on a strip. Five labels: `music` taken from the setlist, so the ribbon
+and the song listing cannot disagree, then `applause`, `voices`, `quiet` and
+`other` decided frame by frame from level, spectral flatness, and how much
+that flatness moves.
+
+Speech is the hard one. A syllable-rate modulation measure is the obvious
+detector and separates nothing on this material: 0.17 for the room against
+0.18 for the band. What does separate them is that speech swings between
+voiced and unvoiced several times a second while a clapping room is
+stationary noise, so the classifier reads the *variability* of flatness
+rather than its rate.
+
+`other` is a real answer rather than a leftover. It marks frames that are
+audible but match nothing cleanly, which is the classifier declining to
+guess.
+
+## Handing the rest to ambiscape
+
+What happens between the songs is a soundscape question, not a music one.
+The non-music spans are written to a folder `ambiscape analyze` reads as one
+session:
+
+```bash
+musiscape segment  ~/video/concert -o ~/video/concert/analysis
+ambiscape analyze  ~/video/concert/analysis/other
+```
+
+Neither package imports the other. Two conventions make the handover work:
+the files are FLAC, lossless and about half the size of WAV and read
+natively on both sides; and each name leads with a `YYYYMMDD_HHMMSS` stamp
+from the recording's own clock, which is what recorders write and what
+ambiscape reads. Without the stamp every span falls back to its file
+modification time and the session has no timeline.
+
 ## Reading a concert's key and tempo
 
 The two gates on the [[Methodology and Caveats]] page need care here rather
