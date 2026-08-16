@@ -2,7 +2,9 @@
 
 ```
 src/musiscape/
-  io.py           Collection / Album / Track — folder-shaped data model
+  io.py           Collection / Album / Track — folder-shaped data model,
+                  plus recording loading (audio and video, via ffmpeg)
+  concert.py      songs inside a continuous recording; cross-file joins
   features.py     per-track interpretable descriptors (cached features.json)
   corpus.py       album stats, PCA landscape, similarity, tonal spread
   categorize.py   k-means + silhouette, self-describing signatures
@@ -10,13 +12,19 @@ src/musiscape/
   thumbnails.py   17 card styles, contact sheets, posters
   sonic.py        ~12 s audio summaries per track, album medleys
   report.py       everything → per-collection README.md
+  music.py        tempogram, chromagram, pulse clarity, fifths-circle
+                  statistics, TARTYP profile
   cli.py          probe|extract|fingerprint|landscape|categorize|report|
-                  thumbnails|poster|sonic
+                  thumbnails|poster|sonic|segment
 ```
 
-Shared machinery lives in `ambiscape.music` (pulse clarity, fifths-circle
-statistics, TARTYP thresholds). musiscape depends on `ambiscape>=0.16` and
-never re-implements those.
+`music.py` moved here from `ambiscape.music` on 2026-08-12; musiscape no
+longer depends on ambiscape. The circular statistics it builds on come from
+`micromotion>=1.8.0`, which owns them, and are never re-implemented here.
+
+`segment` is the one verb that does not open a collection first: a folder of
+camera files holds no audio files at all. It reads recordings and *writes* a
+collection — see [[Concerts and Long Recordings]].
 
 ## Testing
 
@@ -29,7 +37,9 @@ should extend them before it extends the code.
 ## Release process
 
 CI (`ci.yml`) runs the suite on Python 3.10 and 3.12 on every push.
-Releases: bump `version` in `pyproject.toml`, commit, tag `vX.Y.Z`, push,
+Releases: bump `__version__` in `src/musiscape/__init__.py` — the single
+source of truth, which `pyproject.toml` reads via `dynamic = ["version"]` —
+commit, tag `vX.Y.Z`, push,
 create a GitHub release. `python-publish.yml` then builds and uploads to
 PyPI via trusted publishing (environment `pypi`, no tokens). Docs deploy to
 GitHub Pages from `main` via `docs.yml` (mkdocs-material + mkdocstrings).

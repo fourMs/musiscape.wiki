@@ -10,6 +10,8 @@ this track?"*, while musiscape answers "what is this collection?"
 
 - [[Visual Styles]]—the seventeen thumbnail card styles and two poster
   modes, with examples
+- [[Concerts and Long Recordings]]—finding the songs inside a live set,
+  and reading key and tempo once you have
 - [[Methodology and Caveats]]—what the numbers mean, and where they
   stop meaning it
 - [[Case Study: A Harp Catalogue]]—the five-album, 57-track corpus
@@ -33,14 +35,22 @@ musiscape thumbnails ~/Music/my-collection --style combo
 musiscape poster     ~/Music/my-collection
 ```
 
+A live recording is not a collection until it is cut into songs:
+
+```bash
+musiscape segment ~/video/concert -o ~/video/concert/analysis
+musiscape report  ~/video/concert/analysis/songs
+```
+
 > Combine it with listening.
 
 ## The other fourMs toolboxes
 
 Separate packages with separate release cycles, built to be used together and sharing
-several implementations, so the same measure computed in two of them agrees. musiscape depends on
-`ambiscape` for pulse clarity, fifths-circle statistics and TARTYP thresholds rather than
-re-implementing them.
+several implementations, so the same measure computed in two of them agrees. Pulse clarity,
+fifths-circle statistics and the TARTYP thresholds live in `musiscape.music`, which moved here from
+ambiscape on 2026-08-12; the circular statistics they build on come from `micromotion`, which owns
+them. musiscape no longer depends on ambiscape.
 
 | Toolbox | What it is for | Docs |
 |---|---|---|

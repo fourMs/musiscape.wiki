@@ -31,6 +31,49 @@ correlates with several key profiles at once).
 - Caveats: a single global period conflates slow tempo drift with true
   rubato; cards prefix the tempo with `~` when `pulse_R < 0.1`.
 
+## Song segmentation in a continuous recording
+
+Songs are separated from applause by **spectral flatness**, not level: an
+enthusiastic room is as loud as the band. The threshold comes from each
+recording's own bimodal distribution (Otsu on log-flatness), used only when
+the two classes are both separated and populated, so a single-mode
+recording is not cut in half by a method that always returns an answer.
+Details and the guards in [[Concerts and Long Recordings]].
+
+Two honest limits. The concert clock treats camera files as butted
+together, so it drifts behind wall time by however long each changeover
+took, and that gap is not recoverable from the audio. And the segmenter
+reports where the music was, never what it was called: matching songs to a
+setlist is a listening task, and it is the moment a wrong boundary becomes
+obvious.
+
+## Both gates are whole-song statistics
+
+`pulse_R` and `chroma_entropy` are the two descriptors that answer even
+when there is nothing to answer, and the feature module gates on them for
+good reason. On live concert material both gates fire, and on that material
+both are misleading — because each is computed over a whole song.
+
+`pulse_R` folds an entire take at *one* global period. A live band drifts,
+so the resultant collapses even when the beat is rock steady: on a
+reference concert, seven of eight songs read below the 0.1 threshold while
+their inter-beat intervals varied by only 3.9–7.0%. The docstring already
+says a single global period conflates drift with rubato; on a four-minute
+live take that is the common case, not the edge case.
+
+`chroma_entropy` is computed on a whole-song mean chroma. A full band in a
+reverberant room flattens that average far more than the solo instrumental
+catalogue the threshold was calibrated on, so a concert sits near the
+log2(12) ceiling song after song regardless of how tonal it is.
+
+Neither gate should be discarded — they catch real artefacts on real
+material. But when they fire on music you have listened to, measure again
+at a shorter timescale before believing them: windowed key estimates, the
+keyscape card, a beat tracker's interval regularity. On the reference
+concert those three agreed with each other and disagreed with the gates,
+and they distinguished songs the gates had lumped together as equally
+unreliable.
+
 ## Schaeffer proxies (TARTYP & TARSOM)
 
 Object segmentation is onset-bounded; mass comes from spectral-flatness
