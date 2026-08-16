@@ -33,12 +33,12 @@ correlates with several key profiles at once).
 
 ## Song segmentation in a continuous recording
 
-Songs are separated from applause by **spectral flatness**, not level: an
+Songs are separated from applause by spectral flatness, not level: an
 enthusiastic room is as loud as the band. The threshold comes from each
 recording's own bimodal distribution (Otsu on log-flatness), used only when
 the two classes are both separated and populated, so a single-mode
 recording is not cut in half by a method that always returns an answer.
-Details and the guards in [[Concerts and Long Recordings]].
+Details in [[Concerts and Long Recordings]].
 
 Two honest limits. The concert clock treats camera files as butted
 together, so it drifts behind wall time by however long each changeover
@@ -52,23 +52,23 @@ obvious.
 `pulse_R` and `chroma_entropy` are the two descriptors that answer even
 when there is nothing to answer, and the feature module gates on them for
 good reason. On live concert material both gates fire, and on that material
-both are misleading — because each is computed over a whole song.
+both are misleading, because each is computed over a whole song.
 
-`pulse_R` folds an entire take at *one* global period. A live band drifts,
-so the resultant collapses even when the beat is rock steady: on a
-reference concert, seven of eight songs read below the 0.1 threshold while
-every one of them had an audible beat. The docstring already says a single
-global period conflates drift with rubato; on a four-minute live take that
-is the common case, not the edge case.
+`pulse_R` folds an entire take at one global period. A live band drifts, so
+the resultant collapses even where the beat is steady: on a reference
+concert, seven of eight songs read below the 0.1 threshold while every one
+of them had an audible beat. A single global period conflates drift with
+rubato, and on a four-minute live take that is the common case rather than
+the edge case.
 
 `chroma_entropy` is computed on a whole-song mean chroma. A full band in a
 reverberant room flattens that average far more than the solo instrumental
 catalogue the threshold was calibrated on, so a concert sits near the
 log2(12) ceiling song after song regardless of how tonal it is.
 
-Neither gate should be discarded — they catch real artefacts on real
-material. But when they fire on music you have listened to, measure again
-at a shorter timescale before believing them. `musiscape.stability` does
+Neither gate should be discarded, since both catch real artefacts on real
+material. But when they fire on music you have listened to, measure again at
+a shorter timescale before believing them. `musiscape.stability` does
 exactly that, and its `key_agreement` and `tempo_agreement` ship beside the
 gated numbers. On the reference concert they agreed with the keyscape card,
 disagreed with the gates, and distinguished songs the gates had lumped
@@ -76,12 +76,10 @@ together as equally unreliable.
 
 ## The measure that is not there
 
-There is no single number for "does this track have a pulse", and the
-absence is a result rather than an omission. Three candidates were built
-and measured; see [[Concerts and Long Recordings]] for the numbers. The
-short version: applause is rhythmic, so no statistic of periodicity alone
-distinguishes an audience from a band, and one that appeared to on
-synthetic material stopped doing so on a real room.
+There is no single number for "does this track have a pulse". Applause is
+rhythmic, so no statistic of periodicity alone distinguishes an audience
+from a band, however cleanly it may separate synthetic examples. See
+[[Concerts and Long Recordings]].
 
 ## Schaeffer proxies (TARTYP & TARSOM)
 

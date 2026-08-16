@@ -1,6 +1,7 @@
-A toolbox for analysing music collections: folders of audio in,
-collection-level answers out. Existing tools answer the question *"what is
-this track?"*, while musiscape answers "what is this collection?"
+A Python toolbox for analysing large music collections and long music
+recordings. Existing tools answer the question *"what is this track?"*.
+musiscape answers "what is this collection?", and for a concert recording
+it finds the songs inside first so the same tools apply to a live set.
 
 - 📦 [PyPI](https://pypi.org/project/musiscape/)—`pip install musiscape`
 - 📖 [Documentation](https://fourms.github.io/musiscape/)
@@ -48,9 +49,8 @@ musiscape report  ~/video/concert/analysis/songs
 
 Separate packages with separate release cycles, built to be used together and sharing
 several implementations, so the same measure computed in two of them agrees. Pulse clarity,
-fifths-circle statistics and the TARTYP thresholds live in `musiscape.music`, which moved here from
-ambiscape on 2026-08-12; the circular statistics they build on come from `micromotion`, which owns
-them. musiscape no longer depends on ambiscape.
+fifths-circle statistics and the TARTYP thresholds live in `musiscape.music`; the circular
+statistics they build on come from `micromotion`, which owns them.
 
 | Toolbox | What it is for | Docs |
 |---|---|---|
