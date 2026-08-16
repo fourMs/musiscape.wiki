@@ -5,6 +5,8 @@ src/musiscape/
   io.py           Collection / Album / Track — folder-shaped data model,
                   plus recording loading (audio and video, via ffmpeg)
   concert.py      songs inside a continuous recording; cross-file joins
+  stability.py    per-window agreement of the key and tempo estimates
+  pdfreport.py    summary table + a figure page per track, one PDF
   features.py     per-track interpretable descriptors (cached features.json)
   corpus.py       album stats, PCA landscape, similarity, tonal spread
   categorize.py   k-means + silhouette, self-describing signatures
@@ -15,7 +17,7 @@ src/musiscape/
   music.py        tempogram, chromagram, pulse clarity, fifths-circle
                   statistics, TARTYP profile
   cli.py          probe|extract|fingerprint|landscape|categorize|report|
-                  thumbnails|poster|sonic|segment
+                  thumbnails|poster|sonic|segment|figures|pdf
 ```
 
 `music.py` moved here from `ambiscape.music` on 2026-08-12; musiscape no

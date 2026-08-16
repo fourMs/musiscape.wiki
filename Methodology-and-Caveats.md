@@ -68,11 +68,20 @@ log2(12) ceiling song after song regardless of how tonal it is.
 
 Neither gate should be discarded — they catch real artefacts on real
 material. But when they fire on music you have listened to, measure again
-at a shorter timescale before believing them: windowed key estimates, the
-keyscape card, a beat tracker's interval regularity. On the reference
-concert those three agreed with each other and disagreed with the gates,
-and they distinguished songs the gates had lumped together as equally
-unreliable.
+at a shorter timescale before believing them. `musiscape.stability` does
+exactly that, and its `key_agreement` and `tempo_agreement` ship beside the
+gated numbers. On the reference concert they agreed with the keyscape card,
+disagreed with the gates, and distinguished songs the gates had lumped
+together as equally unreliable.
+
+## The measure that is not there
+
+There is no single number for "does this track have a pulse", and the
+absence is a result rather than an omission. Three candidates were built
+and measured; see [[Concerts and Long Recordings]] for the numbers. The
+short version: applause is rhythmic, so no statistic of periodicity alone
+distinguishes an audience from a band, and one that appeared to on
+synthetic material stopped doing so on a real room.
 
 ## Schaeffer proxies (TARTYP & TARSOM)
 

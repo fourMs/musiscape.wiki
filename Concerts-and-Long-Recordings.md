@@ -94,13 +94,39 @@ instrumental material the threshold was calibrated on, so a concert sits
 near the log2(12) ceiling song after song. That is not by itself evidence
 of no tonal centre.
 
-Cross-check with the **keyscape** card, which shows the key estimate at
-every timescale at once, and with windowed estimates. On the reference
-concert these agreed with each other and disagreed with the gate: one song
-put all ten of its 20-second windows in B major and painted a single colour
-across the whole keyscape triangle, while another scattered across seven
-keys and painted a patchwork. The gate had called both unreliable. The
-songs genuinely differ, and it is worth knowing which is which.
+`musiscape.stability` measures both quantities per 20-second window
+instead, and `key_agreement` / `tempo_agreement` now ship beside the gated
+numbers. On the reference concert these agreed with the **keyscape** card
+and disagreed with the gate: one song put all ten of its windows in B major
+and painted a single colour across the whole keyscape triangle, while
+another scattered across seven keys and painted a patchwork. The gate had
+called both unreliable. The songs genuinely differ, and it is worth knowing
+which is which.
+
+## The pulse gate that does not exist
+
+Nothing reports whether a track *has* a beat. Two candidates were built and
+measured against this concert, and both failed:
+
+| measure | songs | applause & room tone |
+|---|---|---|
+| beat salience (onset strength at tracked beats / track mean) | 1.58 – 1.93 | 1.50 – 1.67 |
+| tempogram peak prominence | 1.09 – 1.62 | 1.07 – 1.24 |
+
+Both look decisive on synthetic material — a click train scores above 13 on
+the first, white noise about 1.2 — and both overlap on the real thing. An
+inter-beat regularity number failed earlier and more simply: `beat_track`
+fits one global grid, so a 120 BPM click train and a 120-then-80 train come
+back with beats 0.5 s apart either way. The number cannot move.
+
+The reason is not a defective measure. **Applause is rhythmic.** A room
+clapping in near-unison has a periodic onset envelope, and no statistic of
+periodicity alone will separate it from a band — which is exactly why
+`segment` sorts the two by spectral flatness instead.
+
+For a single track, read the tempogram: `musiscape figures --width 1920`
+draws it with a labelled BPM axis, where a bright band holding level across
+the width is a steady tempo and one that bends is a band speeding up.
 
 > A boundary is cheap to check and expensive to get wrong. The clips are
 > written at 44.1 kHz for exactly that reason. Listen to the first ten
