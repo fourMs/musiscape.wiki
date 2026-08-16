@@ -57,9 +57,9 @@ both are misleading — because each is computed over a whole song.
 `pulse_R` folds an entire take at *one* global period. A live band drifts,
 so the resultant collapses even when the beat is rock steady: on a
 reference concert, seven of eight songs read below the 0.1 threshold while
-their inter-beat intervals varied by only 3.9–7.0%. The docstring already
-says a single global period conflates drift with rubato; on a four-minute
-live take that is the common case, not the edge case.
+every one of them had an audible beat. The docstring already says a single
+global period conflates drift with rubato; on a four-minute live take that
+is the common case, not the edge case.
 
 `chroma_entropy` is computed on a whole-song mean chroma. A full band in a
 reverberant room flattens that average far more than the solo instrumental
