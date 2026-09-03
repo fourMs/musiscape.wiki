@@ -32,6 +32,18 @@ holding a clear note scores as pitched. On the concert, the pitched proxy tracke
 the other two the electronics, checked against photographs and an AudioSet tagger; do the same
 check before you name a proxy after an instrument.
 
+## Notes, not onsets
+
+For a piano, `musiscape.transcribe.transcribe_piano(y, sr)` (optional extra
+`musiscape[transcribe]`, Kong et al.'s high-resolution model, CPU is fine) returns every note
+with its onset, offset, MIDI pitch and velocity, and `notes_per_second` folds them onto the
+second clock as density, mean pitch, mean velocity, pitch spread and notes sounding. On a
+piano improvisation the signal's onset detector found 32 to 83 events per minute where the
+notes number 58 to 300, because chords and runs merge into one attack. Aligning a painter's
+strokes to the notes rather than to the detected attacks changed the reading: against the
+attacks her strokes coincided with the pianist's playing when he led; against every note they
+fell in the gaps between notes in all three takes.
+
 ## Where this came from
 
 The module was built for a study of live painting to music (a painter following a violinist and

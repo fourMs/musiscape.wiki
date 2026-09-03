@@ -14,7 +14,8 @@ it finds the songs inside first so the same tools apply to a live set.
 - [[Concerts and Long Recordings]]—finding the songs inside a live set,
   and reading key and tempo once you have
 - [[Time-Course and Foreground]]—the per-second pitch, harmony, pulse and
-  timbre of a recording without songs, and proxies for which sound leads
+  timbre of a recording without songs, proxies for which sound leads, and
+  piano transcription to notes
 - [[Methodology and Caveats]]—what the numbers mean, and where they
   stop meaning it
 - [[Case Study: A Harp Catalogue]]—the five-album, 57-track corpus
