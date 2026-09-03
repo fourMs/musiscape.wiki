@@ -152,3 +152,9 @@ slowing down.
 > A boundary is cheap to check and expensive to get wrong. The clips are
 > written at 44.1 kHz for that reason. Listen to the first ten seconds of
 > each.
+
+## A recording without songs
+
+When there is nothing to split --- one continuous improvisation --- the per-second time-course in
+[[Time-Course and Foreground]] is the tool: windowed keys, harmonic change, pulse clarity, register
+and timbre novelty, one row per second, with `musiscape timecourse <folder>` on the command line.
