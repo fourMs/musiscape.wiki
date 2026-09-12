@@ -158,3 +158,50 @@ slowing down.
 When there is nothing to split --- one continuous improvisation --- the per-second time-course in
 [[Time-Course and Foreground]] is the tool: windowed keys, harmonic change, pulse clarity, register
 and timbre novelty, one row per second, with `musiscape timecourse <folder>` on the command line.
+
+## Labelling the evening from AudioSet tags
+
+The flatness classifier above is cheap and was calibrated on one camera-mic concert. It
+hears loud rock as applause and noise music as "other", and on a nine-act concert the song
+finder found seven pieces. With `ambiscape[ml]` installed (`pip install 'musiscape[tagging]'`),
+`musiscape.tagging` labels the evening from PANNs posteriors instead:
+
+```bash
+musiscape segment ~/video/concert --method panns --device auto
+```
+
+```python
+from musiscape import concert, tagging
+from musiscape.io import load_recording
+y, sr = load_recording("concert.mp4")
+songs = concert.find_songs(["concert.mp4"])
+res = tagging.segment_concert(y, sr, songs=songs, device="auto")
+res["spans"]      # music / applause / voices / quiet / other, contiguous from 0 to the end
+```
+
+The chain: max over a group of AudioSet labels per class (choir, singing and the common
+instruments count as music, because "Music" itself sits low on a capella and on a solo
+instrument heard from the room), a weighted decision per frame with a level gate for
+silence, a ten-second majority filter, run-length spans, per-class minimum durations,
+`absorb_other` (loud sound that is neither speech, applause nor silence, beside music, is
+the piece: laptop sets, noise music), snapping to the song finder's boundaries, and
+`refine_music_onsets`, which moves each start back to where the sound begins so a click on
+a piece does not land after the first note. Same span vocabulary as before, so the
+timeline and the exports work unchanged. On the nine-act concert: nine of nine.
+
+## Matching the setlist
+
+```bash
+musiscape segment ~/video/concert --setlist kjoreplan.docx      # writes setlist.json
+```
+
+`musiscape.setlist.load_setlist` reads a JSON list of acts or the first table of a `.docx`
+running order (Nr. / Innslag / Låt / Medvirkende columns, the IMV *kjøreplan*).
+`align_setlist(pieces, acts)` matches the pieces to the acts. Given only the audio the
+match is by running order. Give it the transcribed introduction before each piece
+(`{"id": ..., "intro": text}`, from any speech recogniser) and it matches the names the
+host says, ignores the ones the host *thanks* (those belong to the act that just finished),
+counts a name after "vær så god" or "ved" extra, places the rest by running order or
+continues the previous act, and reports the acts nobody was matched to as `not_detected`.
+On the same concert that recovered a reordered programme with two cancelled acts and one
+participatory number that was never a piece. `act_title(act)` gives a display title.
