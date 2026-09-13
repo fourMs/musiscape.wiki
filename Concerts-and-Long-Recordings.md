@@ -205,3 +205,11 @@ counts a name after "vær så god" or "ved" extra, places the rest by running or
 continues the previous act, and reports the acts nobody was matched to as `not_detected`.
 On the same concert that recovered a reordered programme with two cancelled acts and one
 participatory number that was never a piece. `act_title(act)` gives a display title.
+
+
+## The whole pipeline: avsegmenter
+
+[avsegmenter](https://github.com/fourMs/avsegmenter) runs the segmentation and the setlist alignment described
+above together with MGT's video analysis (people on stage, camera cuts, videograms) and ambiscape's tagging,
+adds speaker turns, and writes a web player with an advanced research view plus archival metadata (EBUCore,
+IIIF, PREMIS, JAMS, METS, BagIt). For a concert or lecture video, start there.
