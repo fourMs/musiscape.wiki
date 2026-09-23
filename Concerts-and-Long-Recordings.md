@@ -201,8 +201,12 @@ running order (Nr. / Innslag / Låt / Medvirkende columns, the IMV *kjøreplan*)
 match is by running order. Give it the transcribed introduction before each piece
 (`{"id": ..., "intro": text}`, from any speech recogniser) and it matches the names the
 host says, ignores the ones the host *thanks* (those belong to the act that just finished),
-counts a name after "vær så god" or "ved" extra, places the rest by running order or
-continues the previous act, and reports the acts nobody was matched to as `not_detected`.
+counts a name after "vær så god", "ved" or "I now call upon" extra, places the rest by running
+order or continues the previous act, and reports the acts nobody was matched to as `not_detected`.
+People match on a surname alone; a title of three or more capitalised words matches only as a
+phrase, so its ordinary words do not fire on any speech; a name two acts share names neither; and
+an introduction that names three or more acts is the programme being read out, which places the
+piece by running order unless one of the names follows a hand-over cue.
 On the same concert that recovered a reordered programme with two cancelled acts and one
 participatory number that was never a piece. `act_title(act)` gives a display title.
 
