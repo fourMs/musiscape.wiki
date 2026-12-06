@@ -32,9 +32,12 @@ microphone:
 | applause, talk, room | −27 to −40 dB | 0.02 to 0.07 |
 
 The two form distinct modes, so the threshold comes from the recording's
-own distribution, by Otsu's method on log-flatness, and not from a fixed
-number. The ratio survives a change of room and microphone, but the absolute
-values do not.
+own distribution, by Otsu's method on log-flatness (the cut that best
+separates a histogram into two groups), and not from a fixed number. The
+ratio survives a change of room and microphone, but the absolute values do
+not.
+
+![Histogram of per-second log spectral flatness for a synthetic concert, with the songs in a tonal mode on the left, applause, talk and room tone in a flat mode on the right, and the Otsu threshold between them.](https://raw.githubusercontent.com/fourMs/musiscape/main/docs/img/concert_flatness.png)
 
 ## Two conditions on the split
 
@@ -89,6 +92,8 @@ clapping room is stationary noise, so the classifier reads the
 audible but match nothing cleanly, which is the classifier declining to
 guess.
 
+![The timeline that segment draws for a synthetic concert: three songs in blue, applause in orange after each, a spoken introduction in green and quiet gaps in grey, as a waveform coloured by label.](https://raw.githubusercontent.com/fourMs/musiscape/main/docs/img/concert_timeline.png)
+
 ## Handing the rest to ambiscape
 
 What happens between the songs is a soundscape question. The non-music spans are written to a folder `ambiscape analyze` reads as one
@@ -142,6 +147,8 @@ For a single track, read the tempogram. `musiscape figures --width 1920`
 draws it with a labelled BPM axis, where a bright band holding level across
 the width is a steady tempo and one that bends is a band speeding up or
 slowing down.
+
+![Tempogram of a synthetic track that speeds up from 100 to 130 BPM, drawn by musiscape figures: the bright band rises across the width, with fainter bands at half and a third of the tempo.](https://raw.githubusercontent.com/fourMs/musiscape/main/docs/img/tempogram.png)
 
 > A boundary is cheap to check and expensive to get wrong. The clips are
 > written at 44.1 kHz for that reason. Listen to the first 10 s of

@@ -1,6 +1,15 @@
 For a recording without songs to find, such as a long improvisation or a concert in one piece, the
 question is *when does it move, and in what*. musiscape answers that per second.
 
+```python
+import musiscape as ms
+from musiscape.io import load_recording
+
+y, sr = load_recording("recording.wav", sr=22050)
+tc = ms.music_timecourse(y, sr)                      # one row per second
+ms.timecourse.timecourse_figures(tc, "analysis", boundaries=[60, 120])
+```
+
 ## The time-course
 
 `musiscape.timecourse.music_timecourse(y, sr)` returns, at one row per second: chroma of the
@@ -20,6 +29,8 @@ Two readings need care:
 - **Keys that wander are a finding.** That concert's whole-track estimate said *C minor*. Per
   window it said C minor and C major most of the time, D-sharp major in the opening, A and D
   minor in the violin-led middle. It is a music of pedal points, which one number had hidden.
+
+![The five-panel time-course of a synthetic piece in three 60-second sections (C major plucks, a low F-sharp minor drone, a bright A major passage): level, register, brightness, timbre and change, with the section boundaries as vertical lines.](https://raw.githubusercontent.com/fourMs/musiscape/main/docs/img/timecourse.png)
 
 ## What is in front
 
