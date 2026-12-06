@@ -1,5 +1,5 @@
-Every track becomes one card: a main representation, a title bar (track,
-album, duration, key · bpm), and a waveform strip. Seventeen styles via
+A track becomes one card: a main representation, a title bar (track,
+album, duration, key · bpm), and a waveform strip. There are seventeen styles, chosen with
 `musiscape thumbnails <folder> --style <name>`. Examples here are rendered
 from a synthetic demo collection (arpeggios, drones, strummed chords).
 
@@ -16,9 +16,9 @@ from a synthetic demo collection (arpeggios, drones, strummed chords).
 
 ## Colour codes
 
-- `barcode`—harmony as colour: hue = position on the circle of fifths,
+- `barcode`: harmony as colour: hue = position on the circle of fifths,
   saturation = tonal focus, brightness = loudness
-- `wave`—the Freesound-style amplitude envelope, coloured by spectral
+- `wave`: the Freesound-style amplitude envelope, coloured by spectral
   centroid
 
 ![barcode](img/style_barcode.png)
@@ -26,11 +26,11 @@ from a synthetic demo collection (arpeggios, drones, strummed chords).
 
 ## Structure
 
-- `ssm`—a self-similarity matrix, so that form reads as texture
-- `trajectory`—the piece as a smoothed path through its own timbre space
+- `ssm`: a self-similarity matrix, so that form reads as texture
+- `trajectory`: the piece as a smoothed path through its own timbre space
   (a PCA of the MFCC frames), coloured from start to end
-- `keyscape`—a Sapp-style multi-scale key triangle
-- `arcs`—Shape-of-Song repetition arcs mined from the self-similarity
+- `keyscape`: a Sapp-style multi-scale key triangle
+- `arcs`: Shape-of-Song repetition arcs mined from the self-similarity
   structure
 
 ![trajectory](img/style_trajectory.png)
@@ -39,11 +39,11 @@ from a synthetic demo collection (arpeggios, drones, strummed chords).
 
 ## Circular forms
 
-- `vinyl`—a tonality disc (one revolution; harmony as hue, loudness as
+- `vinyl`: a tonality disc (one revolution, harmony as hue, loudness as
   radius) over a Freesound waveform strip
-- `spiral`—a Shepard-helix pitch map (angle = pitch class, radius =
+- `spiral`: a Shepard-helix pitch map (angle = pitch class, radius =
   octave), the only view showing register
-- `tonnetz`—the harmony's path on the circle-of-fifths plane
+- `tonnetz`: the harmony's path on the circle-of-fifths plane
 
 ![vinyl](img/style_vinyl.png)
 ![spiral](img/style_spiral.png)
@@ -66,9 +66,9 @@ timeline. For multichannel and ambisonic material use ambiscape.
 
 ## Schaefferian pair
 
-- `schaeffer`—a TARTYP object timeline (mass lanes × facture marks plus a
+- `schaeffer`: a TARTYP object timeline (mass lanes × facture marks plus a
   duration-share grid)
-- `tarsom`—the seven morphological criteria as a centre–periphery rose
+- `tarsom`: the seven morphological criteria as a centre–periphery rose
   (centre = tonic/dark/smooth/… poles)
 
 See [[Methodology and Caveats]] for what these can and cannot claim.
@@ -78,7 +78,7 @@ See [[Methodology and Caveats]] for what these can and cannot claim.
 
 ## Posters
 
-`musiscape poster <folder>` stacks every track as a harmony barcode;
+`musiscape poster <folder>` stacks all tracks as harmony barcodes, and
 `--style vinyl` lays the collection out as a grid of tonality discs. Albums
 read as colour families either way.
 

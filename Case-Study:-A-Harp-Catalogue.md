@@ -1,28 +1,28 @@
 A worked example on a real corpus: the five-album, 57-track catalogue
 (2009–2023) of a solo harpist whose work spans melodic pedal-harp music,
 world-music colours, acoustic drone/meditation music, and reconstructions
-of ancient instruments (lyres, arched harps, monochords). It is a
-deliberately hard test: mostly rubato (beat trackers fail), mostly one
-instrument family (embeddings under-discriminate), with the interesting
+of ancient instruments (lyres, arched harps, monochords). It was chosen as a
+hard test: mostly rubato (beat trackers fail), mostly one
+instrument family (embeddings under-discriminate), with the informative
 variance in timbre, texture and typology.
 
 ## What the toolbox found—and verified
 
-- Two sound-worlds. The corpus splits cleanly into melodic plucked
+- Two sound-worlds. The corpus splits into melodic plucked
   albums (dense, dark, harmonic) and textural/drone albums (sparse,
   bright, inharmonic, wide dynamics). The split is visible in the
   fingerprints, the PCA landscape, and the affinity matrix alike.
 - Internal consistency is measurable. The one solo-instrument album
-  scored +0.51 self-similarity; an eclectic album scored +0.06. The same
+  scored +0.51 self-similarity, and an eclectic album scored +0.06. The same
   album's tracks also cluster tightly on the circle of fifths (R = 0.82,
   neighbouring flat keys, harmonically a suite), while others wander
   (R ≈ 0.2).
-- Categories found the outliers. k = 2 clustering did not just
-  reproduce album boundaries: it pulled the whistle, bodhrán and ensemble
+- Categories found the outliers. k = 2 clustering did more than
+  reproduce album boundaries. It pulled the whistle, bodhrán and ensemble
   tracks out of their melodic albums into the "bright/textural" category,
   and those are exactly the tracks with special instrumentation.
-- The whole œuvre is quantifiably rubato: no instrumental track
-  exceeded pulse clarity R = 0.22; the steadiest track (R = 0.28) was the
+- The whole œuvre is measurably rubato. No instrumental track
+  exceeded pulse clarity R = 0.22, and the steadiest track (R = 0.28) was the
   one sung, strummed song. Drifting drones sat at R ≤ 0.005.
 - Typology matched instrumentation: iterated tonic objects peaked on
   the monochord album, variable-mass objects on the album with buzzing

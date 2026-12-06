@@ -20,28 +20,28 @@ src/musiscape/
                   thumbnails|poster|sonic|segment|figures|pdf
 ```
 
-`music.py` moved here from `ambiscape.music` on 2026-08-12; musiscape no
-longer depends on ambiscape. The circular statistics it builds on come from
+`music.py` comes from `ambiscape.music` (2026-08-12), and musiscape does not
+depend on ambiscape. The circular statistics it builds on come from
 `micromotion>=1.8.0`, which owns them, and are never re-implemented here.
 
-`segment` is the one verb that does not open a collection first: a folder of
+`segment` is the one verb that does not open a collection first, since a folder of
 camera files holds no audio files at all. It reads recordings and *writes* a
-collection — see [[Concerts and Long Recordings]].
+collection (see [[Concerts and Long Recordings]]).
 
 ## Testing
 
 `pytest tests/` runs end-to-end on a synthetic two-album collection (plucked
 vs. drone) whose ground truth is known: features must separate the albums,
-clustering must recover them, every card style must render, the report must
-build. The fixtures are deliberately adversarial, and any new feature
+clustering must recover them, every card style must render, and the report must
+build. The fixtures are adversarial by design, and a new feature
 should extend them before it extends the code.
 
 ## Release process
 
 CI (`ci.yml`) runs the suite on Python 3.10, 3.12, 3.13 and 3.14 on every push.
-Releases: bump `__version__` in `src/musiscape/__init__.py` — the single
-source of truth, which `pyproject.toml` reads via `dynamic = ["version"]` —
-commit, tag `vX.Y.Z`, push,
+To release, bump `__version__` in `src/musiscape/__init__.py` (the single
+source of truth, which `pyproject.toml` reads via `dynamic = ["version"]`),
+commit, tag `vX.Y.Z`, push, and
 create a GitHub release. `python-publish.yml` then builds and uploads to
 PyPI via trusted publishing (environment `pypi`, no tokens). Docs deploy to
 GitHub Pages from `main` via `docs.yml` (mkdocs-material + mkdocstrings).
@@ -55,4 +55,4 @@ GitHub Pages from `main` via `docs.yml` (mkdocs-material + mkdocstrings).
 - `[tags]` extra: mutagen-based metadata enrichment.
 - Optional embedding-based categorisation (`[embed]`) alongside the
   interpretable mode.
-- Arc-diagram and keyscape tuning options; per-album TARSOM summaries.
+- Arc-diagram and keyscape tuning options, and per-album TARSOM summaries.

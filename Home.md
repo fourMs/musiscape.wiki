@@ -1,26 +1,26 @@
 A Python toolbox for analysing large music collections and long music
-recordings. Existing tools answer the question *"what is this track?"*.
-musiscape answers "what is this collection?", and for a concert recording
-it finds the songs inside first so the same tools apply to a live set.
+recordings. Most tools answer the question *"what is this track?"*.
+musiscape answers "what is this collection?", and in a concert recording
+it first finds the songs, so the same tools apply to a live set.
 
-- 📦 [PyPI](https://pypi.org/project/musiscape/)—`pip install musiscape`
+- 📦 [PyPI](https://pypi.org/project/musiscape/): `pip install musiscape`
 - 📖 [Documentation](https://fourms.github.io/musiscape/)
 - 🧰 Sibling of [ambiscape](https://github.com/fourMs/ambiscape) (soundscapes)
 
 ## Wiki contents
 
-- [[Visual Styles]]—the seventeen thumbnail card styles and two poster
+- [[Visual Styles]]: the seventeen thumbnail card styles and two poster
   modes, with examples
-- [[Concerts and Long Recordings]]—finding the songs inside a live set,
-  and reading key and tempo once you have
-- [[Time-Course and Foreground]]—the per-second pitch, harmony, pulse and
+- [[Concerts and Long Recordings]]: finding the songs inside a live set,
+  and reading their key and tempo
+- [[Time-Course and Foreground]]: the per-second pitch, harmony, pulse and
   timbre of a recording without songs, proxies for which sound leads, and
   piano transcription to notes
-- [[Methodology and Caveats]]—what the numbers mean, and where they
+- [[Methodology and Caveats]]: what the numbers mean, and where they
   stop meaning it
-- [[Case Study: A Harp Catalogue]]—the five-album, 57-track corpus
+- [[Case Study: A Harp Catalogue]]: the five-album, 57-track corpus
   the toolbox was developed on
-- [[Development]]—architecture, testing, release process, roadmap
+- [[Development]]: architecture, testing, release process, roadmap
 
 ## The one-command version
 
@@ -50,14 +50,14 @@ musiscape report  ~/video/concert/analysis/songs
 
 ## The other fourMs toolboxes
 
-Separate packages with separate release cycles. Each runs on its own: musiscape needs none of
-the others installed to do anything it documents.
+The toolboxes are separate packages with separate release cycles. musiscape needs none of the
+others installed to do anything it documents.
 
-They are still meant to be combined, so any measure appearing in more than one of them has a
-single owner and a single implementation. Circular statistics belong to `micromotion`, and
-musiscape imports pulse clarity, fifths-circle centres and the Rayleigh test from there rather
-than keeping a copy. Moving a measure between toolboxes, or computing it in two of them, gives
-the same number, and each package tests that against the owning implementation.
+They are meant to be combined, so a measure appearing in more than one of them has a single
+owner and a single implementation. Circular statistics belong to `micromotion`, and musiscape
+imports pulse clarity, fifths-circle centres and the Rayleigh test from there. Moving a measure
+between toolboxes, or computing it in two of them, gives the same number, and every package
+tests that against the owning implementation.
 
 | Toolbox | What it is for | Docs |
 |---|---|---|
@@ -71,10 +71,10 @@ the same number, and each package tests that against the owning implementation.
 The package is archived on Zenodo. Cite the CONCEPT DOI, which always resolves to the newest
 version: [10.5281/zenodo.21948999](https://doi.org/10.5281/zenodo.21948999).
 
-Where the exact behaviour matters, name the version you ran as well — version 0.5.0 is
+Where the exact behaviour matters, name the version used as well. Version 0.5.0 is
 [10.5281/zenodo.21949000](https://doi.org/10.5281/zenodo.21949000). `CITATION.cff` in the
 repository carries the same information in machine-readable form.
 
 ## Reuse and boundaries
 
-The README lists the parts of this toolbox that work on their own, under "What you can reuse", and states what the toolbox does not do, with the packages that do it. When you combine it with a toolbox outside the fourMs family, convert at the boundary: a pandas DataFrame is the common currency, and Kinetics Toolkit's `TimeSeries` and MNE's `Raw` both convert to and from one.
+The README lists the parts of this toolbox that work on their own, under "What you can reuse", and states what the toolbox does not do, with the packages that do it. To combine it with a toolbox outside the fourMs family, convert at the boundary. A pandas DataFrame is the common currency, and Kinetics Toolkit's `TimeSeries` and MNE's `Raw` both convert to and from one.
