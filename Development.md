@@ -38,7 +38,7 @@ should extend them before it extends the code.
 
 ## Release process
 
-CI (`ci.yml`) runs the suite on Python 3.10 and 3.12 on every push.
+CI (`ci.yml`) runs the suite on Python 3.10, 3.12, 3.13 and 3.14 on every push.
 Releases: bump `__version__` in `src/musiscape/__init__.py` — the single
 source of truth, which `pyproject.toml` reads via `dynamic = ["version"]` —
 commit, tag `vX.Y.Z`, push,
