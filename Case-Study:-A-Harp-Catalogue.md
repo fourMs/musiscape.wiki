@@ -1,4 +1,4 @@
-A worked example on a real corpus: the five-album, 57-track catalogue
+A worked example on a real corpus: the 5-album, 57-track catalogue
 (2009–2023) of a solo harpist whose work spans melodic pedal-harp music,
 world-music colours, acoustic drone/meditation music, and reconstructions
 of ancient instruments (lyres, arched harps, monochords). It was chosen as a

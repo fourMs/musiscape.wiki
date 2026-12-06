@@ -60,7 +60,7 @@ playing order. A span running to the end of one file and resuming at the
 start of the next is one song, because the camera split at a size limit
 and not at a musical boundary.
 
-The cross-file join is applied before the minimum-length test. A song the camera cut ten seconds before its end is
+The cross-file join is applied before the minimum-length test. A song the camera cut 10 s before its end is
 then a whole song, where testing first would have discarded both halves as
 fragments.
 
@@ -108,7 +108,7 @@ modification time and the session has no timeline.
 ## Reading a concert's key and tempo
 
 The two gates on the [[Methodology and Caveats]] page need care here. Both are computed on whole-song statistics, and a
-four-minute live take is the case they were not calibrated on.
+4-minute live take is the case they were not calibrated on.
 
 `pulse_R` folds a whole song at one global period. A live band drifts, so
 the resultant collapses even where the beat is steady, and a concert can
@@ -144,7 +144,7 @@ the width is a steady tempo and one that bends is a band speeding up or
 slowing down.
 
 > A boundary is cheap to check and expensive to get wrong. The clips are
-> written at 44.1 kHz for that reason. Listen to the first ten seconds of
+> written at 44.1 kHz for that reason. Listen to the first 10 s of
 > clip.
 
 ## A recording without songs
@@ -176,7 +176,7 @@ res["spans"]      # music / applause / voices / quiet / other, contiguous from 0
 The chain takes the maximum over a group of AudioSet labels per class (choir, singing and the common
 instruments count as music, because "Music" itself sits low on a capella and on a solo
 instrument heard from the room), a weighted decision per frame with a level gate for
-silence, a ten-second majority filter, run-length spans, per-class minimum durations,
+silence, a 10 s majority filter, run-length spans, per-class minimum durations,
 `absorb_other` (loud sound that is neither speech, applause nor silence, beside music, is
 the piece: laptop sets, noise music), snapping to the song finder's boundaries, and
 `refine_music_onsets`, which moves the start of a piece back to where the sound begins so a

@@ -1,5 +1,5 @@
 For a recording without songs to find, such as a long improvisation or a concert in one piece, the
-question is *when does it move, and in what*. musiscape (from 0.9.0) answers that per second.
+question is *when does it move, and in what*. musiscape answers that per second.
 
 ## The time-course
 

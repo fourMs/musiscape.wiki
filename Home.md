@@ -9,7 +9,7 @@ it first finds the songs, so the same tools apply to a live set.
 
 ## Wiki contents
 
-- [[Visual Styles]]: the seventeen thumbnail card styles and two poster
+- [[Visual Styles]]: the 17 thumbnail card styles and two poster
   modes, with examples
 - [[Concerts and Long Recordings]]: finding the songs inside a live set,
   and reading their key and tempo
@@ -18,7 +18,7 @@ it first finds the songs, so the same tools apply to a live set.
   piano transcription to notes
 - [[Methodology and Caveats]]: what the numbers mean, and where they
   stop meaning it
-- [[Case Study: A Harp Catalogue]]: the five-album, 57-track corpus
+- [[Case Study: A Harp Catalogue]]: the 5-album, 57-track corpus
   the toolbox was developed on
 - [[Development]]: architecture, testing, release process, roadmap
 
@@ -69,12 +69,12 @@ tests that against the owning implementation.
 ## Citing musiscape
 
 The package is archived on Zenodo. Cite the CONCEPT DOI, which always resolves to the newest
-version: [10.5281/zenodo.21948999](https://doi.org/10.5281/zenodo.21948999).
+version: [10.5281/zenodo.21964192](https://doi.org/10.5281/zenodo.21964192).
 
-Where the exact behaviour matters, name the version used as well. Version 0.5.0 is
-[10.5281/zenodo.21949000](https://doi.org/10.5281/zenodo.21949000). `CITATION.cff` in the
+Where the exact behaviour matters, name the version used as well. The version DOIs are
+listed on the [Zenodo record](https://doi.org/10.5281/zenodo.21964192). `CITATION.cff` in the
 repository carries the same information in machine-readable form.
 
 ## Reuse and boundaries
 
-The README lists the parts of this toolbox that work on their own, under "What you can reuse", and states what the toolbox does not do, with the packages that do it. To combine it with a toolbox outside the fourMs family, convert at the boundary. A pandas DataFrame is the common currency, and Kinetics Toolkit's `TimeSeries` and MNE's `Raw` both convert to and from one.
+The README lists the parts of this toolbox that work on their own, under "Reusable parts", and states what the toolbox does not do, with the packages that do it. To combine it with a toolbox outside the fourMs family, convert at the boundary. A pandas DataFrame is the common currency, and Kinetics Toolkit's `TimeSeries` and MNE's `Raw` both convert to and from one.

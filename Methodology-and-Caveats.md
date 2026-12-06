@@ -57,7 +57,7 @@ both are misleading, because both are computed over a whole song.
 the resultant collapses even where the beat is steady. On a reference
 concert, seven of eight songs read below the 0.1 threshold, although all
 of them had an audible beat. A single global period conflates drift with
-rubato, and on a four-minute live take that is the common case.
+rubato, and on a 4-minute live take that is the common case.
 
 `chroma_entropy` is computed on a whole-song mean chroma. A full band in a
 reverberant room flattens that average far more than the solo instrumental

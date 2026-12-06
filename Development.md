@@ -20,9 +20,10 @@ src/musiscape/
                   thumbnails|poster|sonic|segment|figures|pdf
 ```
 
-`music.py` comes from `ambiscape.music` (2026-08-12), and musiscape does not
-depend on ambiscape. The circular statistics it builds on come from
-`micromotion>=1.8.0`, which owns them, and are never re-implemented here.
+musiscape requires `micromotion>=1.8.0`, which owns the circular statistics
+that `music.py` builds on, and none of them is re-implemented here. ambiscape is
+optional, through the `tagging` extra (`ambiscape[ml]>=0.50`), and only
+`tagging.py` imports it.
 
 `segment` is the one verb that does not open a collection first, since a folder of
 camera files holds no audio files at all. It reads recordings and *writes* a

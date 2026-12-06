@@ -1,5 +1,5 @@
 A track becomes one card: a main representation, a title bar (track,
-album, duration, key · bpm), and a waveform strip. There are seventeen styles, chosen with
+album, duration, key · bpm), and a waveform strip. There are 17 styles, chosen with
 `musiscape thumbnails <folder> --style <name>`. Examples here are rendered
 from a synthetic demo collection (arpeggios, drones, strummed chords).
 
