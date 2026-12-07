@@ -5,11 +5,19 @@ evening.
 
 Analysed as it arrives, such a recording averages a whole evening into a
 single key and a single tempo, and neither describes any song. `segment` finds
-the songs first.
+the songs first. `musiscape.examples.demo_concert` writes a synthetic concert to try it on:
+one WAV file of 365 s with three songs, applause after each, a spoken introduction and room
+tone, the recording the figures below are drawn from.
+
+```python
+import musiscape as ms
+
+ms.examples.demo_concert("/tmp/concert")      # /tmp/concert/synthetic-concert.wav
+```
 
 ```bash
-musiscape segment ~/video/concert -o ~/video/concert/analysis
-musiscape report  ~/video/concert/analysis/songs
+musiscape segment /tmp/concert -o /tmp/concert/analysis
+musiscape report  /tmp/concert/analysis/songs
 ```
 
 The folder `segment` writes is an ordinary collection, so the other verbs
@@ -100,8 +108,8 @@ What happens between the songs is a soundscape question. The non-music spans are
 session:
 
 ```bash
-musiscape segment  ~/video/concert -o ~/video/concert/analysis
-ambiscape analyze  ~/video/concert/analysis/other
+musiscape segment  /tmp/concert -o /tmp/concert/analysis
+ambiscape analyze  /tmp/concert/analysis/other
 ```
 
 Neither package imports the other. The files are FLAC, which is lossless,
@@ -168,14 +176,15 @@ finder found seven pieces. With `ambiscape[ml]` installed (`pip install 'musisca
 `musiscape.tagging` labels the evening from PANNs posteriors:
 
 ```bash
-musiscape segment ~/video/concert --method panns --device auto
+musiscape segment /tmp/concert -o /tmp/concert/analysis --method panns --device auto
 ```
 
 ```python
 from musiscape import concert, tagging
 from musiscape.io import load_recording
-y, sr = load_recording("concert.mp4")
-songs = concert.find_songs(["concert.mp4"])
+wav = "/tmp/concert/synthetic-concert.wav"
+y, sr = load_recording(wav)
+songs = concert.find_songs([wav])
 res = tagging.segment_concert(y, sr, songs=songs, device="auto")
 res["spans"]      # music / applause / voices / quiet / other, contiguous from 0 to the end
 ```
@@ -193,7 +202,8 @@ timeline and the exports work unchanged. On the nine-act concert it found nine o
 ## Matching the setlist
 
 ```bash
-musiscape segment ~/video/concert --setlist kjoreplan.docx      # writes setlist.json
+echo '[{"nr": "1", "act": "Opening"}, {"nr": "2", "act": "Ballad"}, {"nr": "3", "act": "Finale"}]' > /tmp/running-order.json
+musiscape segment /tmp/concert -o /tmp/concert/analysis --setlist /tmp/running-order.json   # writes setlist.json
 ```
 
 `musiscape.setlist.load_setlist` reads a JSON list of acts or the first table of a `.docx`

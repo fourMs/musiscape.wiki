@@ -1,13 +1,16 @@
 For a recording without songs to find, such as a long improvisation or a concert in one piece, the
 question is *when does it move, and in what*. musiscape answers that per second.
+`musiscape.examples.demo_piece` writes a synthetic piece of 180 s in three sections of 60 s to try
+it on, the one the figure below is drawn from.
 
 ```python
 import musiscape as ms
 from musiscape.io import load_recording
 
-y, sr = load_recording("recording.wav", sr=22050)
+wav = ms.examples.demo_piece("/tmp/piece")           # /tmp/piece/synthetic-piece.wav
+y, sr = load_recording(wav, sr=22050)
 tc = ms.music_timecourse(y, sr)                      # one row per second
-ms.timecourse.timecourse_figures(tc, "analysis", boundaries=[60, 120])
+ms.timecourse.timecourse_figures(tc, "/tmp/piece/analysis", boundaries=[60, 120])
 ```
 
 ## The time-course
