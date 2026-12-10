@@ -19,16 +19,26 @@ correlates with several key profiles at once).
 
 - `pulse_R` (circular pulse clarity): onsets folded at the dominant
   period, strength-weighted resultant length. 0 = free rubato, 1 =
-  metronomic. The period is chosen among the envelope-ACF peak and its
-  metrical octaves by maximising R, since folding at an octave-off period
-  cancels the resultant.
+  metronomic. The period is chosen among the envelope-ACF peak, its double,
+  and its half, third and quarter by maximising R, since folding at the
+  beat lets eighths and sixteenths between beats cancel the resultant. The
+  chosen period is then refined within half an ACF frame: over a
+  four-minute track the error of a whole-frame lag turns the phase round,
+  and a metronome at 97.3 BPM scored 0.19 without it.
+- `pulse_R_null`: the R that the same number of onsets, with the same
+  strengths, score at random times over the same span (about 0.05 to 0.15
+  for four minutes). Any search for the best period raises R a little on
+  noise; the null measures by how much. `has_pulse(feat)` is
+  `pulse_R >= 2 * pulse_R_null`. On 24 tracks of a CD collection, pop,
+  dance and electronic tracks scored 2 to 9 times their null, rubato piano
+  and free jazz about 1.
 - `tempo_bpm` (displayed on cards): librosa's perceptually-weighted
   estimate, targeting the *felt* beat. Phase
   concentration peaks at the tatum (a strummed ballad measured
   185 where the felt beat is ~92), so the lock metric and the display
   tempo must not be the same number.
 - Caveats: a single global period conflates slow tempo drift with true
-  rubato. Cards prefix the tempo with `~` when `pulse_R < 0.1`.
+  rubato. Cards prefix the tempo with `~` when `has_pulse` is false.
 
 ## Song segmentation in a continuous recording
 
