@@ -39,6 +39,8 @@ musiscape thumbnails ~/Music/my-collection --style combo
 musiscape poster     ~/Music/my-collection
 ```
 
+A collection of thousands of tracks takes hours, and the run can be stopped at any time: by Ctrl-C, a reboot or a drive that drops off. Every finished track is saved at once in `analysis/features.partial.jsonl`, and the same command run again continues where it stopped.
+
 A live recording is not a collection until it is cut into songs:
 
 ```bash
