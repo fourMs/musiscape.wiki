@@ -15,6 +15,11 @@ Keys are estimated by Krumhansl–Schmuckler correlation on harmonic chroma. The
 estimate is reliable for tonal material and only indicative for drones (a single sustained pitch class
 correlates with several key profiles at once).
 
+## Dynamics—two timescales
+
+- `dyn_range_db`: the spread of frame levels (95th minus 10th percentile), the macro dynamics between quiet and loud sections of a track.
+- `crest_db` and `rms_dbfs`: peak-to-RMS ratio and RMS level, the micro dynamics that peak limiting flattens. In rock and pop of one CD collection released 1980 to 2008, peak-to-RMS fell from a median 18.7 dB in the 1980s to 14.1 dB in 1997 to 2002 and RMS level rose 6.5 dB, while `dyn_range_db` did not move. Use these two for questions about mastering.
+
 ## Tempo and pulse—two numbers, kept apart
 
 - `pulse_R` (circular pulse clarity): onsets folded at the dominant
