@@ -31,6 +31,9 @@ in `views=`; the guide page "Questions to a collection" in the documentation sho
   maximum of 3.585 bits. A model that reads the schema reads these.
 - The instructions of the server ask for the query and the number of recordings behind each
   figure, so an answer can be checked by running the query again.
+- The notes on a result. A grouped row whose group is missing, or an empty or zero result, comes
+  back with a note saying what it probably means. A small model does not question its own
+  result, so the server does.
 - The connection is read-only and cannot reach files or the network, so the model can be given
   the tool without being given the machine.
 
@@ -41,8 +44,11 @@ Write questions whose answers a reference query computes, put them to the model,
 first such test, a small local model (Qwen 2.5, 7B) got the simple counts right and went wrong in
 two ways: it ranked the missing value as if it were one (the commonest composer came out as no
 composer), and it queried the base table where the column it needed was in a view. Rules against
-both in the server's instructions changed little, so the next step is a larger model rather than a
-longer prompt. Write questions that cannot be read two ways: "recordings" and "files" differ
+both in the server's instructions changed little. Allowed to explore with the tools, the same
+kind of model ran one query and accepted it, and turned a caveat in the instructions ("trust the
+key only where the chroma is not flat") into a filter of its own that left no recordings. A small
+model does not check its own work, so the checks belong in the server (the notes on a result) and
+the caveats in the column comments, not in the instructions. Write questions that cannot be read two ways: "recordings" and "files" differ
 where a collection holds copies.
 
 ## Privacy
