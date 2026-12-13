@@ -17,6 +17,7 @@ src/musiscape/
   collection.py   features and catalogue tables in one DuckDB file; read-only queries
   mcp_server.py   musiscape-mcp: the database served to a language model over MCP
   embed.py        CLAP audio–text vectors of recordings, for search by sound and words
+  genres.py       free-text genre tags mapped to MusicBrainz genre names
   music.py        tempogram, chromagram, pulse clarity, fifths-circle
                   statistics, TARTYP profile
   cli.py          probe|extract|fingerprint|landscape|categorize|report|

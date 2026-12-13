@@ -14,6 +14,15 @@ come from the database rather than from the model's memory.
 - Questions about people and works (composers, dates of composition). These need the recordings
   linked to MusicBrainz and Wikidata first, as tables in the same database.
 
+## Genre tags
+
+Tags are typed by people and ripping software, and one genre comes in many spellings: in the first
+test collection hip-hop had more than twenty. A search scored against tags, or a question that
+filters on them, undercounts until the tags are mapped to one vocabulary. `musiscape.genres`
+maps them to MusicBrainz's genre names, which also makes them comparable with the genres
+MusicBrainz gives a matched release. Tags that name no genre ("Other", a country, "Acoustic")
+stay unmapped rather than being guessed.
+
 ## Setting it up
 
 ```bash
