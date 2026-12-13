@@ -23,6 +23,28 @@ maps them to MusicBrainz's genre names, which also makes them comparable with th
 MusicBrainz gives a matched release. Tags that name no genre ("Other", a country, "Acoustic")
 stay unmapped rather than being guessed.
 
+## Three routes to an identity
+
+A recording's identity can come from its tags, from matching its album to a catalogue release,
+and from its audio, through a Chromaprint fingerprint looked up at AcoustID (`musiscape.link`).
+Each fails differently: tags are typed by people, an album match can pick the wrong release and
+then misname every track on it, and an AcoustID link to MusicBrainz is a user's claim. Checking
+each route against the others finds the errors of all three. On the first test collection the
+fingerprint more than doubled the recordings with a MusicBrainz identity (from 40% to 86%), and
+following those to MusicBrainz's works named the composer for about 2,100 classical recordings,
+three quarters of which named no composer in any tag. Where the routes disagreed, the cause was
+on both sides: Mendelssohn tagged as Beethoven, and whole albums matched to the wrong release.
+
+## Column comments carry the answers
+
+A local model answers from the schema and the column comments, so a gap in a comment shows up as
+a wrong answer. On the first test collection Qwen 3 14B went from 23 to 25 of 25 questions as
+comments were added: genre names are lower case, a lookup table has several rows per recording,
+a high AcoustID score can come with no linked recording, and a catalogue of files counts copies.
+The model gave the same SQL on repeated runs, so each change in score came from a change in the
+database. When a model answers wrongly, read its query and fix the comment it lacked, then ask
+again.
+
 ## Setting it up
 
 ```bash
