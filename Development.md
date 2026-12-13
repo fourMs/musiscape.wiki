@@ -18,6 +18,7 @@ src/musiscape/
   mcp_server.py   musiscape-mcp: the database served to a language model over MCP
   embed.py        CLAP audio–text vectors of recordings, for search by sound and words
   genres.py       free-text genre tags mapped to MusicBrainz genre names
+  link.py         AcoustID lookups of fingerprints; title and artist comparisons across routes
   music.py        tempogram, chromagram, pulse clarity, fifths-circle
                   statistics, TARTYP profile
   cli.py          probe|extract|fingerprint|landscape|categorize|report|
@@ -61,6 +62,6 @@ GitHub Pages from `main` via `docs.yml` (mkdocs-material + mkdocstrings).
 - Optional embedding-based categorisation (`[embed]`) alongside the
   interpretable mode.
 - Arc-diagram and keyscape tuning options, and per-album TARSOM summaries.
-- Questions to a collection, beyond SQL and CLAP: `musiscape.link` for carrier identifiers, AcoustID fingerprints and
-  MusicBrainz, Wikidata and authority-file lookups, each answer with its route and evidence.
+- `musiscape.link` beyond AcoustID: carrier identifiers (disc IDs, barcodes), Wikidata and
+  authority-file lookups, each answer with its route and evidence.
 - A `clip` tool in `musiscape-mcp`, so that an answer can be listened to.
