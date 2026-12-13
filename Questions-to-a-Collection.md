@@ -7,8 +7,10 @@ come from the database rather than from the model's memory.
 - Counting and filtering: how many tracks in a minor key, the median level of a decade, the
   album with the brightest sound. These are SQL over the `recordings` table, and they are what
   the database and the `musiscape-mcp` server answer today.
-- Questions about the sound in words ("slow, quiet pieces with a clear pulse"). These need an
-  audio–text embedding beside the descriptors and are not yet in the toolbox.
+- Questions about the sound in words ("slow, quiet pieces with a clear pulse") or by example
+  ("tracks like this one"). These use CLAP vectors stored beside the descriptors
+  (`musiscape.embed`, `collection.add_embeddings`) and the server's `similar` tool. A question
+  can combine both: `similar` for the sound, with an SQL condition for the year or the genre.
 - Questions about people and works (composers, dates of composition). These need the recordings
   linked to MusicBrainz and Wikidata first, as tables in the same database.
 
