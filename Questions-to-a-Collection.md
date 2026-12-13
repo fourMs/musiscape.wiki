@@ -51,6 +51,15 @@ model does not check its own work, so the checks belong in the server (the notes
 the caveats in the column comments, not in the instructions. Write questions that cannot be read two ways: "recordings" and "files" differ
 where a collection holds copies.
 
+## Which local model
+
+Qwen 3 14B is the default: on the first test collection it answered nearly as well as Claude,
+entirely on a 12 GB laptop GPU, at tens of seconds a question. Qwen 2.5 Coder 14B, exploring with
+the tools, came close at a few seconds a question. What made the difference was not size: Qwen 3
+reasons before it answers, and the Coder model improved once the server's notes on a result told
+it what it had missed. The scores are kept with the collection, not here, since the questions
+are about a private collection.
+
 ## Privacy
 
 A private collection, or one under rights restrictions such as a national library's, should be
