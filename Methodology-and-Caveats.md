@@ -23,6 +23,14 @@ ranks the estimates usefully: the same key in 23% of the lowest third and 51% of
 a key with its `key_conf`, and the tempo with `tempo_agreement`, which ranks the tempo the same
 way (41% and 74% within 4% of Essentia's).
 
+The profile matters more than the implementation. On the mean chroma of 817 classical recordings
+whose title names their key ("in G minor", "B-Dur"), Krumhansl and Kessler's profile, the default,
+gave the title's key in 42% of cases and Temperley's (2007) in 56%; where only one of the two was
+right, Temperley's was right 135 times and Krumhansl's 22. Profiles drawn from how often pitch
+classes occur in music did better than those from listeners' ratings, and the order was the same
+against AcousticBrainz. `estimate_key(chroma, profile="temperley")` uses it. A movement can be in
+another key than the work its title names, so no profile can reach 100% on this test.
+
 The chroma depends on librosa's tuning estimate, made over the whole signal in steps of a hundredth
 of a bin at 36 bins per octave. An estimate near half a bin sits at the wrap-around: on one 20-minute
 track in a large collection it was 0.49, a 2.6% change in the harmonic signal turned it into -0.49,
