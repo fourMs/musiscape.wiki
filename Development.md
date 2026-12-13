@@ -14,6 +14,8 @@ src/musiscape/
   thumbnails.py   17 card styles, contact sheets, posters
   sonic.py        ~12 s audio summaries per track, album medleys
   report.py       everything → per-collection README.md
+  collection.py   features and catalogue tables in one DuckDB file; read-only queries
+  mcp_server.py   musiscape-mcp: the database served to a language model over MCP
   music.py        tempogram, chromagram, pulse clarity, fifths-circle
                   statistics, TARTYP profile
   cli.py          probe|extract|fingerprint|landscape|categorize|report|
@@ -57,3 +59,7 @@ GitHub Pages from `main` via `docs.yml` (mkdocs-material + mkdocstrings).
 - Optional embedding-based categorisation (`[embed]`) alongside the
   interpretable mode.
 - Arc-diagram and keyscape tuning options, and per-album TARSOM summaries.
+- Questions to a collection, beyond SQL: CLAP audio–text embeddings in the collection database
+  with a `similar` tool, and `musiscape.link` for carrier identifiers, AcoustID fingerprints and
+  MusicBrainz, Wikidata and authority-file lookups, each answer with its route and evidence.
+- A `clip` tool in `musiscape-mcp`, so that an answer can be listened to.

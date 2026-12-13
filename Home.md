@@ -16,6 +16,8 @@ it first finds the songs, so the same tools apply to a live set.
 - [[Time-Course and Foreground]]: the per-second pitch, harmony, pulse and
   timbre of a recording without songs, proxies for which sound leads, and
   piano transcription to notes
+- [[Questions to a Collection]]: the collection as a database a language
+  model can query, through the `musiscape-mcp` server
 - [[Methodology and Caveats]]: what the numbers mean, and where they
   stop meaning it
 - [[Case Study: A Harp Catalogue]]: the 5-album, 57-track corpus

@@ -1,0 +1,53 @@
+A collection analysed by musiscape can be asked questions in words. The features go into one
+DuckDB database, a language model reads its schema and writes SQL, and the numbers in the answer
+come from the database rather than from the model's memory.
+
+## Three kinds of question
+
+- Counting and filtering: how many tracks in a minor key, the median level of a decade, the
+  album with the brightest sound. These are SQL over the `recordings` table, and they are what
+  the database and the `musiscape-mcp` server answer today.
+- Questions about the sound in words ("slow, quiet pieces with a clear pulse"). These need an
+  audio–text embedding beside the descriptors and are not yet in the toolbox.
+- Questions about people and works (composers, dates of composition). These need the recordings
+  linked to MusicBrainz and Wikidata first, as tables in the same database.
+
+## Setting it up
+
+```bash
+pip install "musiscape[qa]"
+musiscape extract ~/Music/my-collection
+python -c "from musiscape import collection; collection.build_database('collection.duckdb', '$HOME/Music/my-collection/analysis/features.json')"
+claude mcp add collection -- musiscape-mcp --db "$PWD/collection.duckdb"
+```
+
+Catalogue tables, MusicBrainz matches and lists of failed files go in as `tables=` and are joined
+in `views=`; the guide page "Questions to a collection" in the documentation shows how.
+
+## What keeps the answers honest
+
+- The column comments. Each descriptor says what it measures and when it fails: tempo means
+  nothing without `has_pulse`, a key estimate means nothing when `chroma_entropy` is near its
+  maximum of 3.585 bits. A model that reads the schema reads these.
+- The instructions of the server ask for the query and the number of recordings behind each
+  figure, so an answer can be checked by running the query again.
+- The connection is read-only and cannot reach files or the network, so the model can be given
+  the tool without being given the machine.
+
+## Testing a model
+
+Write questions whose answers a reference query computes, put them to the model, and score with
+`collection.results_agree`. Score again whenever the model, the prompt or the schema changes. In the
+first such test, a small local model (Qwen 2.5, 7B) got the simple counts right and went wrong in
+two ways: it ranked the missing value as if it were one (the commonest composer came out as no
+composer), and it queried the base table where the column it needed was in a view. Rules against
+both in the server's instructions changed little, so the next step is a larger model rather than a
+longer prompt. Write questions that cannot be read two ways: "recordings" and "files" differ
+where a collection holds copies.
+
+## Privacy
+
+A private collection, or one under rights restrictions such as a national library's, should be
+served to a local model. `musiscape-mcp` speaks to any MCP client, and a client in front of an
+open model run by Ollama or llama.cpp keeps everything on the machine. A hosted model sees the
+schema, the queries and their results, never the audio.
