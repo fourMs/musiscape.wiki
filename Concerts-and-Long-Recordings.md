@@ -224,21 +224,31 @@ participatory number that was never a piece. `act_title(act)` gives a display ti
 
 ## Memory on long recordings
 
-The harmonic–percussive split behind the chroma, the key and the harmonic share holds several
-spectrograms of the whole signal at once, which on 56 minutes of audio peaked near 10 GB.
-`features.hpss_blocked` splits the signal in 5-minute blocks on the STFT hop grid with 5 s of padding
-on either side, so a block sees the same frames and neighbours as a whole-signal split, and
-`extract_track`, `timecourse` and `instrument_foreground` all use it. On a 20-minute track the blocked
-split equalled the whole-signal split sample for sample; the whole extraction of the 56-minute
-recording peaked at 6.35 GB.
+librosa computes a feature over the whole signal at once. For a two-hour recording the short-time
+Fourier transform alone is 2.5 GB of complex numbers, and the harmonic–percussive split holds several
+such spectrograms; 56 minutes of audio peaked near 10 GB. `extract_track` therefore analyses a
+recording longer than `block_s` (300 s) in blocks through `musiscape.blocked`:
 
-`io.load` reads a track longer than 20 minutes (`long_s=1200`) with ffmpeg straight to mono at the
-target rate. librosa decodes the whole file at its own rate and channel count before resampling.
-Shorter tracks stay with librosa, so a collection extracted earlier keeps its values; pass
-`long_s=float("inf")` to read everything with librosa.
+- Each block is cut from the signal exactly where librosa's centred framing puts its frames, and
+  padded at the two ends of the recording the way librosa pads them, so the frames are the whole
+  signal's own frames. Level, centroid, flatness, zero-crossing rate, the fine level of the TARTYP
+  profile and the silence trimming are then the whole-signal values.
+- The two global quantities are gathered over all blocks first: the loudest frame, which sets the
+  80 dB floor of the decibel spectrograms behind both onset strengths, and the pitch peaks behind
+  the tuning estimate.
+- The constant-Q chroma and the harmonic–percussive split reach beyond a frame, so their blocks
+  carry 5 s of signal on either side, which is discarded.
+- `pulse_clarity` scores its grid of candidate periods in chunks; that grid grows with the span,
+  and scored in one matrix it needed 11 GB on a 151-minute lecture. With all of this, that lecture peaked at 3.36 GB.
 
-Decoding and the frame features still grow with length, so run long tracks with fewer workers than
-the rest of a collection.
+On a 56-minute recording every descriptor equalled the whole-signal extraction except the chroma,
+which differed by 1e-4, and the peak fell from 6.35 GB to 3.15 GB. `io.load` reads a track longer
+than 20 minutes with ffmpeg straight to mono at the target rate, since librosa decodes the whole
+file at its own rate and channel count first; shorter tracks stay with librosa, so a collection
+extracted earlier keeps its values.
+
+What still grows with length is the decoded audio, about 5 MB a minute at 22050 Hz, and the
+per-frame arrays, which are small beside it.
 
 ## The whole pipeline: avsegmenter
 
