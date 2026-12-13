@@ -11,11 +11,11 @@ position can be traced to specific, auditable measurements.
 
 ## Key estimation
 
-Keys are estimated by Krumhansl–Schmuckler correlation on harmonic chroma. The
-estimate is indicative, and only that for drones (a single sustained pitch class correlates with
+Keys are estimated by Krumhansl–Schmuckler correlation on harmonic chroma, with Temperley's
+(2007) key profile. The estimate is indicative, and only that for drones (a single sustained pitch class correlates with
 several key profiles at once).
 
-Against Essentia's key, as AcousticBrainz computed it for the same MusicBrainz recordings in the
+With Krumhansl and Kessler's profile, against Essentia's key, as AcousticBrainz computed it for the same MusicBrainz recordings in the
 first test collection (about 10,000 pairs), musiscape gave the same key in 36% of cases, and the
 same or a close key (fifth, relative, parallel) in 64%. Two AcousticBrainz analyses of the same
 recording agree with each other in 74% of cases, so the gap is mostly the estimator. `key_conf`
@@ -24,11 +24,11 @@ a key with its `key_conf`, and the tempo with `tempo_agreement`, which ranks the
 way (41% and 74% within 4% of Essentia's).
 
 The profile matters more than the implementation. On the mean chroma of 817 classical recordings
-whose title names their key ("in G minor", "B-Dur"), Krumhansl and Kessler's profile, the default,
+whose title names their key ("in G minor", "B-Dur"), Krumhansl and Kessler's profile
 gave the title's key in 42% of cases and Temperley's (2007) in 56%; where only one of the two was
 right, Temperley's was right 135 times and Krumhansl's 22. Profiles drawn from how often pitch
 classes occur in music did better than those from listeners' ratings, and the order was the same
-against AcousticBrainz. `estimate_key(chroma, profile="temperley")` uses it. A movement can be in
+against AcousticBrainz. Temperley's is therefore the default; `profile="krumhansl"` gives the other. A movement can be in
 another key than the work its title names, so no profile can reach 100% on this test.
 
 The chroma depends on librosa's tuning estimate, made over the whole signal in steps of a hundredth

@@ -64,6 +64,3 @@ GitHub Pages from `main` via `docs.yml` (mkdocs-material + mkdocstrings).
 - Questions to a collection, beyond SQL and CLAP: `musiscape.link` for carrier identifiers, AcoustID fingerprints and
   MusicBrainz, Wikidata and authority-file lookups, each answer with its route and evidence.
 - A `clip` tool in `musiscape-mcp`, so that an answer can be listened to.
-- Make "temperley" the default key profile in the next minor release: it gives the key a title
-  names more often than "krumhansl" (Methodology and Caveats). Every stored `key` changes with it,
-  so the release note must say so.
