@@ -12,8 +12,16 @@ position can be traced to specific, auditable measurements.
 ## Key estimation
 
 Keys are estimated by Krumhansl–Schmuckler correlation on harmonic chroma. The
-estimate is reliable for tonal material and only indicative for drones (a single sustained pitch class
-correlates with several key profiles at once).
+estimate is indicative, and only that for drones (a single sustained pitch class correlates with
+several key profiles at once).
+
+Against Essentia's key, as AcousticBrainz computed it for the same MusicBrainz recordings in the
+first test collection (about 10,000 pairs), musiscape gave the same key in 36% of cases, and the
+same or a close key (fifth, relative, parallel) in 64%. Two AcousticBrainz analyses of the same
+recording agree with each other in 74% of cases, so the gap is mostly the estimator. `key_conf`
+ranks the estimates usefully: the same key in 23% of the lowest third and 51% of the highest. Read
+a key with its `key_conf`, and the tempo with `tempo_agreement`, which ranks the tempo the same
+way (41% and 74% within 4% of Essentia's).
 
 The chroma depends on librosa's tuning estimate, made over the whole signal in steps of a hundredth
 of a bin at 36 bins per octave. An estimate near half a bin sits at the wrap-around: on one 20-minute
