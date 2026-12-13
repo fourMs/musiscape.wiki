@@ -15,6 +15,13 @@ Keys are estimated by Krumhansl–Schmuckler correlation on harmonic chroma. The
 estimate is reliable for tonal material and only indicative for drones (a single sustained pitch class
 correlates with several key profiles at once).
 
+The chroma depends on librosa's tuning estimate, made over the whole signal in steps of a hundredth
+of a bin at 36 bins per octave. An estimate near half a bin sits at the wrap-around: on one 20-minute
+track in a large collection it was 0.49, a 2.6% change in the harmonic signal turned it into -0.49,
+and the estimated key moved from A# minor to C# major. Tonal material away from the wrap is not
+affected; a key with a low `key_conf` on a long or untempered recording should be read with this in
+mind. Fixing the tuning, or reporting how close the estimate sits to the wrap, is open.
+
 ## Dynamics—two timescales
 
 - `dyn_range_db`: the spread of frame levels (95th minus 10th percentile), the macro dynamics between quiet and loud sections of a track.

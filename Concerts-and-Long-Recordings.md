@@ -222,6 +222,24 @@ On the same concert that recovered a reordered programme with two cancelled acts
 participatory number that was never a piece. `act_title(act)` gives a display title.
 
 
+## Memory on long recordings
+
+The harmonic–percussive split behind the chroma, the key and the harmonic share holds several
+spectrograms of the whole signal at once, which on 56 minutes of audio peaked near 10 GB.
+`features.hpss_blocked` splits the signal in 5-minute blocks on the STFT hop grid with 5 s of padding
+on either side, so a block sees the same frames and neighbours as a whole-signal split, and
+`extract_track`, `timecourse` and `instrument_foreground` all use it. On a 20-minute track the blocked
+split equalled the whole-signal split sample for sample; the whole extraction of the 56-minute
+recording peaked at 6.35 GB.
+
+`io.load` reads a track longer than 20 minutes (`long_s=1200`) with ffmpeg straight to mono at the
+target rate. librosa decodes the whole file at its own rate and channel count before resampling.
+Shorter tracks stay with librosa, so a collection extracted earlier keeps its values; pass
+`long_s=float("inf")` to read everything with librosa.
+
+Decoding and the frame features still grow with length, so run long tracks with fewer workers than
+the rest of a collection.
+
 ## The whole pipeline: avsegmenter
 
 [avsegmenter](https://github.com/fourMs/avsegmenter) runs the segmentation and the setlist alignment described
