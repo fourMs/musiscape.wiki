@@ -1,3 +1,5 @@
+![A collage of musiscape outputs: mel spectrogram, chromagram and piano-roll transcription of a piano recording, a tempogram, a self-similarity matrix, a keyscape and spiral and tonnetz views](https://raw.githubusercontent.com/fourMs/musiscape/main/docs/img/musiscape_readme.png)
+
 A Python toolbox for analysing large music collections and long music
 recordings. Most tools answer the question *"what is this track?"*.
 musiscape answers "what is this collection?", and in a concert recording
