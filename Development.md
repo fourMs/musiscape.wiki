@@ -66,4 +66,3 @@ GitHub Pages from `main` via `docs.yml` (mkdocs-material + mkdocstrings).
 - Arc-diagram and keyscape tuning options, and per-album TARSOM summaries.
 - `musiscape.link` beyond AcoustID: carrier identifiers (disc IDs, barcodes), Wikidata and
   authority-file lookups, each answer with its route and evidence.
-- A `clip` tool in `musiscape-mcp`, so that an answer can be listened to.

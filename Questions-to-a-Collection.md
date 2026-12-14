@@ -108,4 +108,5 @@ are about a private collection.
 A private collection, or one under rights restrictions such as a national library's, should be
 served to a local model. `musiscape-mcp` speaks to any MCP client, and a client in front of an
 open model run by Ollama or llama.cpp keeps everything on the machine. A hosted model sees the
-schema, the queries and their results, never the audio.
+schema, the queries and their results, and no audio unless the server was started with
+`--audio-root`, which offers the `clip` tool: then a clip the model asks for reaches it.
