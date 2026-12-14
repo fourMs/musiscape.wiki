@@ -68,15 +68,18 @@ mind. Fixing the tuning, or reporting how close the estimate sits to the wrap, i
 - Caveats: a single global period conflates slow tempo drift with true
   rubato. Cards prefix the tempo with `~` when `has_pulse` is false.
 - The 120 BPM prior. librosa weighs candidate tempi by a log-normal prior
-  centred at 120 BPM, so a collection's tempi pile up between 120 and 130:
-  40% of a 31,664-track CD collection, against 16% of the same recordings by
-  AcousticBrainz's estimator. Where there is no steady pulse the pile-up is
-  the prior alone (52% there). With a pulse, the prior chooses the metrical
-  level, and it chooses well: on 400 such tracks, 68% agreed with
-  AcousticBrainz within 4%, against 43% with a flat prior over 30 to 300
-  BPM, which more often took double the beat (median 161 BPM). The prior
-  stays; a tempo distribution is read only on tracks that pass `has_pulse`,
-  and a peak near 120 there is partly the level chosen, not only the music.
+  centred at 120 BPM, which pulls estimates towards 120 from both sides, often
+  at ratios that are not octaves. On the public Ballroom set it put 43% of the
+  estimates at 120 to 130 BPM against 23% of the annotated tempi, moving
+  waltzes at 87 BPM there by 3:2; on GiantSteps Tempo it moved trance at 139
+  BPM to 112 and drum and bass at 174 to 117. Octave-tolerant scoring does not
+  count these errors. `features.estimate_tempo` therefore uses a flat prior
+  over 30 to 300 BPM and folds the estimate by octaves into 80 to 160 BPM: the
+  errors that are wrong even with octaves and thirds allowed fall from 30% to
+  14% on Ballroom and from 52% to 18% on GiantSteps, and the estimates within
+  4% rise from 53% to 59% and from 45% to 59%. Music faster than 160 BPM is
+  reported at half its tempo, an octave error by design. A tempo is still
+  read only where `has_pulse` holds.
 
 ## Song segmentation in a continuous recording
 
