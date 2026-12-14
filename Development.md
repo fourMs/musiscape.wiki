@@ -60,8 +60,9 @@ GitHub Pages from `main` via `docs.yml` (mkdocs-material + mkdocstrings).
   cases.
   Drones deserve better than "held N".
 - `[tags]` extra: mutagen-based metadata enrichment.
-- Optional embedding-based categorisation (`[embed]`) alongside the
-  interpretable mode.
+- Category names on the map: `categorize.cluster_vectors` names categories of sound, but on
+  the first test collection CLAP's first name matched the most common tag for 8 of 20, so a
+  name on the map would often mislead; tags with their shares may serve better.
 - Arc-diagram and keyscape tuning options, and per-album TARSOM summaries.
 - `musiscape.link` beyond AcoustID: carrier identifiers (disc IDs, barcodes), Wikidata and
   authority-file lookups, each answer with its route and evidence.
