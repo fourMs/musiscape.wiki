@@ -67,6 +67,16 @@ mind. Fixing the tuning, or reporting how close the estimate sits to the wrap, i
   tempo must not be the same number.
 - Caveats: a single global period conflates slow tempo drift with true
   rubato. Cards prefix the tempo with `~` when `has_pulse` is false.
+- The 120 BPM prior. librosa weighs candidate tempi by a log-normal prior
+  centred at 120 BPM, so a collection's tempi pile up between 120 and 130:
+  40% of a 31,664-track CD collection, against 16% of the same recordings by
+  AcousticBrainz's estimator. Where there is no steady pulse the pile-up is
+  the prior alone (52% there). With a pulse, the prior chooses the metrical
+  level, and it chooses well: on 400 such tracks, 68% agreed with
+  AcousticBrainz within 4%, against 43% with a flat prior over 30 to 300
+  BPM, which more often took double the beat (median 161 BPM). The prior
+  stays; a tempo distribution is read only on tracks that pass `has_pulse`,
+  and a peak near 120 there is partly the level chosen, not only the music.
 
 ## Song segmentation in a continuous recording
 
