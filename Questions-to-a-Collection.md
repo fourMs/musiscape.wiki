@@ -45,6 +45,16 @@ The model gave the same SQL on repeated runs, so each change in score came from 
 database. When a model answers wrongly, read its query and fix the comment it lacked, then ask
 again.
 
+## A map before a question
+
+A map of the whole collection shows what is there before anyone asks: where the classical
+recordings sit, which genres form islands of their own, and which recordings carry no tag but sit
+among tagged ones. `musiscape map collection.duckdb` draws one from the CLAP vectors. On the
+first test collection, classical, jazz and hip hop formed islands, and pop, folk and country
+mixed in the middle. A map flattens 512 dimensions to two and loses most of the arrangement:
+41% of a recording's nearest neighbours stay its neighbours, and nothing but nearness can be
+read. The check that comes with it says so in numbers, against shuffled tags as a control.
+
 ## Setting it up
 
 ```bash

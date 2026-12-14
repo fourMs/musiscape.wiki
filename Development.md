@@ -19,10 +19,11 @@ src/musiscape/
   embed.py        CLAP audio–text vectors of recordings, for search by sound and words
   genres.py       free-text genre tags mapped to MusicBrainz genre names
   link.py         AcoustID lookups of fingerprints; title and artist comparisons across routes
+  soundmap.py     2-D map of a collection by its vectors (t-SNE), the page, and its check
   music.py        tempogram, chromagram, pulse clarity, fifths-circle
                   statistics, TARTYP profile
   cli.py          probe|extract|fingerprint|landscape|categorize|report|
-                  thumbnails|poster|sonic|segment|figures|pdf
+                  thumbnails|poster|sonic|segment|figures|pdf|timecourse|transcribe|map
 ```
 
 musiscape requires `micromotion>=1.8.0`, which owns the circular statistics
