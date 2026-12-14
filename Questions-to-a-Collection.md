@@ -55,6 +55,12 @@ mixed in the middle. A map flattens 512 dimensions to two and loses most of the 
 41% of a recording's nearest neighbours stay its neighbours, and nothing but nearness can be
 read. The check that comes with it says so in numbers, against shuffled tags as a control.
 
+The page also draws albums as outlines, plays the collection's growth year by year, and finds a
+sound path: pick two recordings and it lays a chain of near neighbours between them, so that one
+can listen from one to the other in small steps. On the first test collection a path from a jazz
+trio to a folk-rock band took nine steps through progressive rock, soul and singer-songwriter
+recordings. Albums there spread a quarter as much as random sets of the same size.
+
 ## Setting it up
 
 ```bash
